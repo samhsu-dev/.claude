@@ -139,7 +139,7 @@ Extends global `code/quality.md` API Design. Public tiers: `rules/code/organizat
 | Tool | Command | Configuration |
 |------|---------|---------------|
 | ruff | `uv run ruff format` | Formatter |
-| ruff | `uv run ruff check` | Rule sets `E`, `W`, `F`, `I`, `N`, `UP`, `B`, `C4`, `SIM` and rule `PLC2701`, with `preview = true`, `explicit-preview-rules = true` and `per-file-ignores` `"tests/**" = ["PLC2701"]` |
+| ruff | `uv run ruff check` | Rule sets `E`, `W`, `F`, `I`, `N`, `UP`, `B`, `C4`, `SIM` and rule `PLC2701`, with `preview = true`, `explicit-preview-rules = true` and `per-file-ignores` `"**/tests/**" = ["PLC2701"]` |
 | mypy | `uv run mypy --strict` | Type checker |
 | pytest | `uv run pytest` | Test runner |
 | pytest-cov | `uv run pytest --cov` | Branch coverage |
