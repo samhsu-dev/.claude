@@ -5,7 +5,7 @@ paths:
 
 # Python Debugging
 
-Extends global `code/debugging.md`.
+The debugging procedure is skill `debug`.
 
 ## Tools
 

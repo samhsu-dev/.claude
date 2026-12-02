@@ -34,7 +34,7 @@ Extends global `code/quality.md`.
 
 ## Performance Idioms
 
-- Test membership against a `set`, `frozenset` or `dict`.
+- Test membership that repeats on a collection whose size grows with the input against a `set`, `frozenset` or `dict`.
 - Iterate a sequence read once as a generator expression; build a list comprehension when the result is read more than once.
 - Join strings built in a loop with `"".join(parts)`, never with `+=`.
 - Hold fixed data in a `tuple` or `frozenset`.
@@ -112,7 +112,7 @@ Extends global `code/quality.md` API Design. Public tiers: `rules/code/organizat
 ### Errors
 
 - Raise a builtin for caller misuse: `TypeError` or `ValueError` for a bad argument, `RuntimeError` for a call in the wrong state; no caller catches a misuse error.
-- Derive every runtime-failure exception from one package base `<Package>Error(Exception)`; each direct subclass stands for one caller action its siblings do not (retry, correct the input, abort) and carries the step and reason as attributes.
+- Derive every runtime-failure exception from one package base `<Package>Error(Exception)`; each direct subclass stands for one caller action its siblings do not (retry, correct the input, abort). Every package exception carries its step and reason as attributes beside the message.
 - Translate a third-party exception into a package exception in the module that calls the third party.
 - List every exception a public function raises in its `Raises:` section.
 
@@ -139,7 +139,7 @@ Extends global `code/quality.md` API Design. Public tiers: `rules/code/organizat
 | Tool | Command | Configuration |
 |------|---------|---------------|
 | ruff | `uv run ruff format` | Formatter |
-| ruff | `uv run ruff check` | Rule sets `E`, `W`, `F`, `I`, `N`, `UP`, `B`, `C4`, `SIM` and rule `PLC2701`, with `preview = true` and `explicit-preview-rules = true` |
+| ruff | `uv run ruff check` | Rule sets `E`, `W`, `F`, `I`, `N`, `UP`, `B`, `C4`, `SIM` and rule `PLC2701`, with `preview = true`, `explicit-preview-rules = true` and `per-file-ignores` `"**/tests/**" = ["PLC2701"]` |
 | mypy | `uv run mypy --strict` | Type checker |
 | pytest | `uv run pytest` | Test runner |
 | pytest-cov | `uv run pytest --cov` | Branch coverage |

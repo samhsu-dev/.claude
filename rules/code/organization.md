@@ -55,7 +55,7 @@ A package exposes these tiers; consumers import only from the first three.
 3. Testing: a public `testing` submodule holding the test doubles and record builders that consumers' tests use.
 4. Internal: every other module and name, `_`-prefixed.
 
-- Import no `_`-prefixed module or name of a dependency; add the missing piece as a public name of the dependency, in the tier of the role that calls it. ruff `PLC2701` checks it (`rules/code/quality.md` Toolchain).
+- Import no `_`-prefixed module or name of a dependency; add the missing piece as a public name of the dependency, in the tier of the role that calls it. ruff `PLC2701` checks it in `src/` (`rules/code/quality.md` Toolchain); a test imports the internals of the package it tests.
 
 ## Module Design
 
