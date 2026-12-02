@@ -3,18 +3,16 @@ paths:
   - "**/docs/todo/**"
 ---
 
-# Python Task Management
+# Python Task Documents
 
-Python-specific task conventions. Extends global `docs/todo.md`.
-
----
+Extends global `docs/todo.md`.
 
 ## Quality Gate
 
-The global task checklist uses `code/quality.md` Quality Workflow for lint and format, type check and tests.
+- Run the format, lint, type-check and test items of the global task checklist with the commands of `rules/code/quality.md` Quality Workflow.
 
-## Conventions
+## References
 
-- Design docs cited by relative path: `path/to/design.md`.
-- Test tasks name the test file: `tests/<sub>/test_<module>.py`.
-- Implementation tasks reference `impl.md` for library findings.
+- Cite a design document by its relative path: `path/to/design.md`.
+- Name the test file of a test task: `tests/<sub>/test_<module>.py`.
+- Link the library facts of an implementation task to their `impl.md` entry.

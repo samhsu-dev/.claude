@@ -5,66 +5,72 @@ paths:
 
 # Python File Naming and Organization
 
-Python realization of global `code/organization.md`. PEP 8 naming; layout per `uv init` defaults.
-
----
+Extends global `code/organization.md`.
 
 ## Package Naming
 
-- Package (directory) names: lowercase, no underscores. A multi-word package becomes a nested subpackage: `http/client.py`, not `http_client/`.
+- Name a package directory in lowercase without underscores; a multi-word package becomes nested subpackages: `http/client.py`, not `http_client/`.
 
 ## Package Layout
 
-A single-project repo follows the `uv init` default layout for its project type. Repo root holds `pyproject.toml`, `.python-version`, `README.md`, `uv.lock`.
+- Lay out a single-project repository as `uv init` lays out its project type, with `pyproject.toml`, `.python-version`, `README.md` and `uv.lock` at the repository root.
 
 | Project type | Layout | Scaffold |
 |--------------|--------|----------|
-| Script-style application: run in place, never installed | Flat: `main.py` at repo root | `uv init` |
-| Installable application: console script in `[project.scripts]` | src layout: `src/<import_name>/` | `uv init --package` |
-| Library: imported by other projects | src layout: `src/<import_name>/` + `py.typed` | `uv init --lib` |
+| Script application: run in place, never installed | `main.py` at the repository root | `uv init` |
+| Installable application: console script in `[project.scripts]` | `src/<import_name>/` | `uv init --package` |
+| Library: imported by other projects | `src/<import_name>/` with `py.typed` | `uv init --lib` |
 
-- Test tree: `rules/code/testing.md` Layout.
+- Place tests under `rules/code/testing.md` Layout.
 
 ## Multi-Project Repository
 
-A repo containing multiple Python projects is a uv workspace.
-
-- Root `pyproject.toml` declares `[tool.uv.workspace]` with `members` globs. One `uv.lock` and one `.venv` at repo root.
-- Members live under `packages/`. Each member follows the uv default layout: `packages/<dist-name>/` holding its own `pyproject.toml` and `src/<import_name>/`. Scaffold with `uv init --lib packages/<dist-name>`.
-- A member depends on another member via `[tool.uv.sources]` with `<dist-name> = { workspace = true }`.
-- Per-member commands use `--package`: `uv run --package <dist-name>`, `uv sync --package <dist-name>`.
-- A workspace is one shared resolution. Members requiring conflicting dependency versions or disjoint `requires-python`: independent projects with `{ path = "..." }` sources, no `[tool.uv.workspace]` table.
+- Make the Python projects of one repository one uv workspace when they resolve to one set of dependency versions and one `requires-python` range: the root `pyproject.toml` declares `[tool.uv.workspace]` with `members` globs, and the root holds the one `uv.lock` and `.venv`.
+- Place each member at `packages/<dist-name>/` with its own `pyproject.toml` and `src/<import_name>/`, created by `uv init --lib packages/<dist-name>`.
+- Declare a dependency on another member in `[tool.uv.sources]` as `<dist-name> = { workspace = true }`.
+- Run a command for one member with `--package <dist-name>`: `uv run --package <dist-name>`, `uv sync --package <dist-name>`.
+- Make projects that require conflicting dependency versions or disjoint `requires-python` ranges independent projects linked by `{ path = "..." }` sources, with no `[tool.uv.workspace]` table.
 
 ## Visibility
 
-Public = used by consumers of the package. Internal = used only within the package.
-
-- A name is internal until a consumer outside the package exists. Public only for the package's intended API.
+- Keep a name internal until a consumer outside the package uses it.
+- Spell visibility as the table shows; never use `__name` name mangling.
 
 | Construct | Public | Internal |
 |-----------|--------|----------|
-| Module | re-exported in `__init__.py` | `_module.py` |
+| Module | re-exported in `__init__.py`, or a tier submodule of Public Tiers | `_module.py` |
 | Class | in `__all__` | `_ClassName` |
 | Function | in `__all__` | `_func_name` |
 | Method | no prefix | `_method` |
 | Constant | in `__all__` | `_CONSTANT` |
 
-- `__all__` is the single source of truth for a package's public API.
-- No `__method` (name mangling). Use `_method` for internal.
+- List every public name in the `__all__` of the package `__init__.py` or of its tier submodule; a name absent from every `__all__` is internal.
+
+### Public Tiers
+
+A package exposes these tiers; consumers import only from the first three.
+
+1. Top level: the package `__all__` exports the functions, classes, `*Config`, `*Result` and `*Error` types that the task named in the package README needs. User documentation covers this tier.
+2. Role submodules: one public submodule per caller role beyond that task (extending, recovering), named for the role, holding the `typing.Protocol` classes the role implements and the functions the role calls.
+3. Testing: a public `testing` submodule holding the test doubles and record builders that consumers' tests use.
+4. Internal: every other module and name, `_`-prefixed.
+
+- Import no `_`-prefixed module or name of a dependency; add the missing piece as a public name of the dependency, in the tier of the role that calls it. ruff `PLC2701` checks it (`rules/code/quality.md` Toolchain).
 
 ## Module Design
 
-- One `__init__.py` per package with explicit `__all__`.
-- `__init__.py` contains re-exports, `__all__`, and `__version__` only. No logic.
-- Exceptions in `_exceptions.py`. Types in `_types.py` when numerous.
+- Give every package one `__init__.py` with an explicit `__all__`.
+- Write only re-exports, `__all__` and `__version__` in `__init__.py`.
+- Define the package's exceptions in `_exceptions.py`.
+- Define the data types that two or more modules of the package use in `_types.py`.
 
 ## Entry Points
 
-- CLI entry: `cli.py` exposing `main()`, registered in `[project.scripts]`.
-- `__main__.py` contains the `main()` call only: `sys.exit(main())`. No `__name__` guard.
+- Expose a command-line entry as `main()` in `cli.py`, registered in `[project.scripts]`.
+- Write one statement in `__main__.py`, `sys.exit(main())`, with no `__name__` guard.
 
 ## Package Data
 
-- Resource files (data files, templates) in `_resources/`. Templates in `_resources/templates/`.
-- Read package data via `importlib.resources`. Never via `__file__` path arithmetic.
-- Build configuration includes `_resources/` in the distribution.
+- Place resource files in `_resources/` and templates in `_resources/templates/`.
+- Read package data through `importlib.resources`, never through paths derived from `__file__`.
+- Include `_resources/` in the distribution through the build configuration.
