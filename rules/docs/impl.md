@@ -6,10 +6,8 @@ paths:
 
 # Python Implementation Documents
 
-Python-specific `impl.md` conventions. Extends global `docs/impl.md`.
-
----
+Extends global `docs/impl.md`.
 
 ## Library Entry Format
 
-- `library_name >= version` -- purpose. `uv add library_name`.
+- Write each library entry as `library_name >= version` — purpose, followed by its install command `uv add library_name`.

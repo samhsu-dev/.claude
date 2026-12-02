@@ -5,48 +5,34 @@ paths:
 
 # Python README Badges
 
-Extends global `docs/readme.md`. Badge set, format, and placement for Python
-packages. Overrides the global **Badges** bullet for Python projects.
-
----
-
-## Principle
-
-- Every badge reports a live fact a reader acts on in the adopt decision: installable version, runtime compatibility, quality signal, legal terms, citation.
-- A badge value is pulled from a backing service and reflects current state. A hand-set or decorative badge (static version, tech logo, "PRs welcome", "made with") is forbidden.
-- Value test before adding a badge: name the reader question it answers and the action its value changes. No question, no badge.
-
-## Placement
-
-- Badges occupy one row immediately below the title, before the description. Overrides the global "after description, before install" placement.
-- One blank line above and below the row.
-- One row only. A second row is a badge wall, forbidden by global `docs/readme.md` Rules.
+Replaces the global `docs/readme.md` Badges bullet for Python packages.
 
 ## Badge Set
 
-Order left to right. A badge is present only when its Backing-State gate holds.
+- Show the badges of the table, left to right in table order, each only while its Backing-State Gate condition holds.
 
-| # | Badge | Reader question | shields.io source | Link target |
-|---|-------|-----------------|-------------------|-------------|
-| 1 | PyPI version | latest installable version? | `pypi/v/<dist>` | `https://pypi.org/project/<dist>/` |
-| 2 | Python versions | runs on my interpreter? | `pypi/pyversions/<dist>` | PyPI project page |
-| 3 | Coverage | test depth? | `endpoint?url=<coverage-badge.json>` | coverage report |
-| 4 | CI build | is `main` green? | `github/actions/workflow/status/<org>/<repo>/<wf>.yml` | Actions page |
-| 5 | License | may I use it? | `github/license/<org>/<repo>` | `./LICENSE` |
+| # | Badge | shields.io source | Link target |
+|---|-------|-------------------|-------------|
+| 1 | PyPI version | `pypi/v/<dist>` | `https://pypi.org/project/<dist>/` |
+| 2 | Python versions | `pypi/pyversions/<dist>` | PyPI project page |
+| 3 | Coverage | `endpoint?url=<coverage-badge.json>` | coverage report |
+| 4 | CI build | `github/actions/workflow/status/<org>/<repo>/<wf>.yml` | Actions page |
+| 5 | License | `github/license/<org>/<repo>` | `./LICENSE` |
 
-Optional, after License, present only when its question applies:
+- Add a DOI badge after License when a released paper or dataset has a DOI: `badge/DOI-<doi>-blue`, linking to the Zenodo or publisher record.
+- Show no other badge: no download count, code-style, logo, "PRs welcome", "made with" or hand-set version badge.
 
-- DOI — how to cite? — `badge/DOI-<doi>-blue` linking to the Zenodo or publisher record. Present when a released paper or dataset DOI exists.
+## Placement
 
-Excluded as low-information: download counts, code-style/logo badges, "PRs welcome". Each restates no live adopt-decision fact.
+- Put the badges in one row directly below the title and above the description, with one blank line above and below the row. Replaces the global `docs/readme.md` placement after the description.
 
 ## Backing-State Gate
 
-- A badge appears only after its backing service returns real status. A badge rendering `invalid`, `unknown`, or `no status` is forbidden.
-- PyPI and Python-versions badges: present only after the distribution is published to PyPI. Absent for a package carrying `Private :: Do Not Upload`.
-- Coverage badge: value comes from `coverage.json` (`pytest --cov-report=json`, field `totals.percent_covered`). A CI workflow on `main` writes a shields `endpoint` JSON from that value and hosts it in-repo. No third-party coverage service.
-- Coverage and CI badges: present only after that workflow runs on `main`.
-- Pre-publication package: shows License only. No placeholder badge for a not-yet-live metric.
+- Show a badge only after its backing service returns a status; remove a badge that renders `invalid`, `unknown` or `no status`.
+- Show the PyPI and Python badges after the distribution is published to PyPI, and never for a package classified `Private :: Do Not Upload`.
+- Take the coverage value from `coverage.json` (`pytest --cov-report=json`, field `totals.percent_covered`); a CI workflow on `main` writes it into a shields `endpoint` JSON file kept in the repository. Use no third-party coverage service.
+- Show the Coverage and CI badges after that workflow has run on `main`.
+- Show only the License badge before the first publication.
 
 ## Values
 
@@ -56,6 +42,5 @@ Excluded as low-information: download counts, code-style/logo badges, "PRs welco
 
 ## Format
 
-- `[![<alt>](<shields-url>)](<target-url>)`. Every badge is a link; no bare image.
-- `<alt>` names the metric: `PyPI`, `Python`, `codecov`, `CI`, `License`.
-- shields.io is the source.
+- Write each badge as `[![<alt>](<shields-url>)](<target-url>)` with a shields.io image URL.
+- Set `<alt>` to the metric name: `PyPI`, `Python`, `codecov`, `CI`, `License`.

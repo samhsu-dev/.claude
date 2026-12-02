@@ -7,65 +7,61 @@ paths:
 
 # Python Release Rules
 
-Release standards by distribution type. Project-specific release facts — distribution names, artifact inventories, tag names, credential mechanism, identity policy — live in the project's `docs/releasing.md`, never here.
-
----
+- Record the project's distribution names, artifact inventory, tag names, credential mechanism and identity policy in the project's `docs/releasing.md`.
 
 ## Distribution Types
 
 | Type | Contents | Artifacts |
 |------|----------|-----------|
-| Pure-Python | Python code only | sdist + `py3-none-any` wheel |
+| Pure-Python | Python code only | sdist and one `py3-none-any` wheel |
 | Binary-carrying | Platform-specific executables or shared objects | Platform-tagged wheels only |
-| Multi-distribution workspace | Several distributions from one uv workspace | Union of each member's artifacts |
+| Multi-distribution workspace | Several distributions from one uv workspace | The artifacts of each member |
 
 ## All Distributions
 
-- `requires-python = ">=3.10"` in every distribution's pyproject. Tool targets (`mypy python_version`, black/ruff `target-version`) match this floor. The floor raises only on explicit user instruction.
-- A version uploaded to PyPI or TestPyPI is burned. Never rebuild and re-upload under the same version; bump instead.
-- Quality gate green before the version-bump commit: formatter, linter, type checker, tests.
-- Version bump, lock-file update, and dependent-pin updates land in one commit.
-- Publish path: TestPyPI → install-and-import verification from TestPyPI → PyPI. The artifacts uploaded to PyPI are the identical files verified on TestPyPI.
-- `twine check` passes on every artifact before upload.
+- Set `requires-python = ">=3.10"` in every distribution's `pyproject.toml`, with mypy `python_version` and ruff `target-version` at the same floor; raise the floor only on explicit user instruction.
+- Upload a version to PyPI or TestPyPI once; a rebuilt artifact takes a new version.
+- Pass the quality gate (formatter, linter, type checker, tests) before the version-bump commit.
+- Land the version bump, the lock-file update and the dependent pin updates in one commit.
+- Pass `twine check` on every artifact before upload.
+- Upload to TestPyPI, install and import from TestPyPI, then upload the same files to PyPI.
 
 ## Pure-Python Distributions
 
-- Artifacts: sdist + one `py3-none-any` wheel, built by `uv build`.
-- Version stream follows the code: bump on every released change.
+- Build an sdist and one `py3-none-any` wheel with `uv build`.
+- Bump the version on every released change.
 
 ## Binary-Carrying Distributions
 
-- No sdist and no any-wheel: an any-wheel of a binary package mis-ships every platform's content.
-- One wheel per target platform. Wheel tags carry the `py3-none` prefix when the package holds no Python-version-specific code.
-- A statically linked Linux binary uses the compressed tag set `manylinux_<x>_<y>_<arch>.musllinux_<x>_<y>_<arch>`: one wheel per architecture serves glibc and musl; the WHEEL file carries one `Tag:` line per tag.
-- The distribution version mirrors the carried binary's version. A repack without binary change appends one extra version segment.
-- Wheels are reproducible: fixed 1980 timestamps and fixed permissions. Two builds of the same tree are byte-identical; a non-identical rebuild indicates an unintended content change.
-- Every wheel ships the carried binary's third-party licenses in `.dist-info/licenses/` with one `License-File:` header per file. A duplicate file name across license sources fails the build.
+- Build one platform-tagged wheel per target platform, and no sdist and no `any` wheel.
+- Use the `py3-none` tag prefix when the package holds no code specific to a Python version.
+- Tag the wheel of a statically linked Linux binary `manylinux_<x>_<y>_<arch>.musllinux_<x>_<y>_<arch>`: one wheel per architecture, with one `Tag:` line per tag in its WHEEL file.
+- Set the distribution version to the carried binary's version; a repack without a binary change appends one version segment.
+- Build wheels with fixed 1980 timestamps and fixed permissions, and compare the hashes of two builds of one tree; a hash difference stops the release.
+- Ship the carried binary's third-party licenses in `.dist-info/licenses/` with one `License-File:` header per file; a duplicate file name across license sources fails the build.
 
 ## Multi-Distribution Workspaces
 
-- A new distribution is created only when content is (a) optional for the main distribution, (b) platform-binary content requiring wheel tags separate from pure code, or (c) an independent product. Pure-Python growth goes into the existing distribution's import package.
-- One user-facing install name per product. An internal companion's description states it is not for direct installation; the companion has no README, no docs directory, and no public Python API.
-- The main↔companion contract is an entry-point group plus an exactly pinned extra: `main[extra]` resolves to `companion==X.Y.Z`. The companion depends on nothing; nothing except the extra depends on the companion.
-- Version streams are decoupled: each member bumps only on its own changes.
-- The exact pin changes in the same commit as the companion's version. `uv lock` fails when the workspace member's version disagrees with the pin.
+- Create a distribution only for content that is optional for the main distribution, platform-binary content that needs wheel tags separate from the Python code, or an independent product; add other Python code to the existing distribution's import package.
+- Give each product one install name. An internal companion's description states that it is not installed directly; the companion has no README, no docs directory and no public Python API.
+- Connect the main distribution and its companion through an entry-point group and an exactly pinned extra: `main[extra]` resolves to `companion==X.Y.Z`. The companion has no dependencies, and only that extra depends on it.
+- Bump each member's version only on changes to that member.
+- Change the exact pin in the commit that changes the companion's version; `uv lock` fails when a member's version and its pin differ.
 
 ## Release Procedure
 
-Releases run through CI (see Tag-Driven CI). The local steps end at the tag push.
+1. Pass the quality gate.
+2. Bump versions under the type rules above, update dependent pins, run `uv lock` and commit.
+3. Tag the release commit `<distribution>-v<version>`, one tag per released distribution.
+4. Push the commit and its tags; CI builds, checks, uploads to TestPyPI, verifies the install and uploads to PyPI after approval.
 
-1. Quality gate green.
-2. Bump versions per the type rules; update dependent pins; run `uv lock`; commit.
-3. Tag the release commit `<distribution>-v<version>`; one tag per distribution being released.
-4. Push the commit and tag. CI builds, checks, publishes to TestPyPI, verifies the install, and publishes to PyPI after approval.
-
-Manual fallback (CI unavailable): build all artifacts; rebuild and compare hashes to verify reproducibility; `twine check` every artifact; upload to TestPyPI and verify install-and-import; upload the identical artifacts to PyPI.
+- When CI cannot run, build every artifact, rebuild and compare hashes, run `twine check` on every artifact, upload to TestPyPI, verify install and import, then upload the same artifacts to PyPI.
 
 ## Tag-Driven CI
 
-- One tag `<distribution>-v<version>` releases one distribution.
-- The workflow parses the tag, fails when the tag version differs from that distribution's pyproject version, and runs `uv lock --check`.
-- Build routing: pure-Python distributions via `uv build`, with `--package <distribution>` in a workspace; binary carriers via the project's wheel-build script.
-- Publish path in CI: TestPyPI environment → install-and-smoke-test from TestPyPI → PyPI environment with required reviewers; the final publish waits for manual approval.
-- Publish credentials are CI environment secrets. The credential mechanism (API token or trusted publishing) is a project decision recorded in the project's `docs/releasing.md`.
-- First upload of a name unregistered on the index requires an account-scoped token; after registration, the token is scoped to the released projects.
+- Release one distribution per tag `<distribution>-v<version>`.
+- Parse the tag in the workflow, fail when the tag version differs from the distribution's `pyproject.toml` version, and run `uv lock --check`.
+- Build a pure-Python distribution with `uv build` (`--package <distribution>` in a workspace) and a binary-carrying distribution with the project's wheel-build script.
+- Upload through the TestPyPI environment, an install-and-import test from TestPyPI, and the PyPI environment with required reviewers; the PyPI upload waits for manual approval.
+- Store upload credentials as CI environment secrets, and record the mechanism (API token or trusted publishing) in the project's `docs/releasing.md`.
+- Upload the first release of a name new to the index with an account-scoped token; after registration, scope the token to the released projects.
