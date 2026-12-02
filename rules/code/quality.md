@@ -73,6 +73,34 @@ Python-specific rules and toolchain. Extends global `code/quality.md`. PEP 8 / P
 - Classes: summary, `Attributes:` (public), constraints.
 - 72 characters per line.
 
+## API Design
+
+Python form of global `code/quality.md` API Design.
+
+- The public surface has four tiers.
+  - The top-level `__all__` exports what a typical caller needs for the package's main task and the settings such a caller changes; user documentation covers this tier only.
+  - Extension protocols, and the primitives an extender composes, live in one public submodule named for that role.
+  - Test doubles and record writers for callers' tests live in a public `testing` submodule.
+  - Everything else is internal (`_`-prefixed module or name).
+- A setting a caller changes without knowing the algorithm's internals is a field of a frozen `*Config` dataclass, with a default and a docstring in plain words; internal tuning is a module constant. `__post_init__` raises `ValueError` for a combination of fields that cannot hold together, and no field is silently ignored.
+- Names predict behavior.
+  - Classes are nouns naming what an object is, and methods are verbs.
+  - `is_` and `has_` return `bool`.
+  - A `@property` or noun-named method performs no I/O and changes no state; a method that consumes or writes external state names that effect in its verb.
+  - Alternative constructors are `from_<source>` classmethods.
+- A method lives on the type whose data and concept it uses; a type carries no method outside its concept.
+- Packages that share concepts share their vocabulary.
+  - One role takes one suffix: `*Config`, `*Result`, `*Error`.
+  - A protocol is named for its role, with no `Base` or `I` prefix.
+  - One value has one parameter name and one position across functions.
+- Result and record types are `@dataclass(frozen=True, slots=True)` with `tuple`, `frozenset` or `Mapping` fields; none hands out a `list` or `dict` for the caller to mutate.
+- A choice-valued parameter is an `Enum`. No `bool`, `str` or optional parameter turns a function into a different operation; such a function splits into two.
+- Extension points are `typing.Protocol` classes. A caller replaces a collaborator (transport, clock, session) by passing it to a constructor, never by patching a module.
+- Exceptions have one package base `<Package>Error`. Subclasses group by the caller's next action (retry, correct the input, abort), and each subclass implies an action its siblings do not. Each is raised with `from exc`, and the `Raises:` section lists it.
+- An interface carries no patch shape: no parameter added for one caller's case, no `*_v2` or parallel function beside an older one, no compatibility shim. A need the current shape does not fit redesigns that shape and moves every call site; docstrings and documents describe the shape as it is.
+- A consumer never imports a dependency's `_`-prefixed module or name; the missing public piece is added to the dependency. Lint enforces it with ruff `PLC2701` (`import-private-name`, preview).
+- The package design document states these conventions once, and every public name conforms.
+
 ---
 
 ## Quality Workflow
