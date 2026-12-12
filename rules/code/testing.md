@@ -44,12 +44,6 @@ Language-specific test framework, layout, assertions, and execution: see project
 - Name states component, condition, and expected result. The project rule names the pattern.
 - Suites/classes only if the framework requires them.
 
-## 5a. File-Level Index Comment
-
-- Every test file starts with a file-level comment listing all test cases and their purpose.
-- Format: file description, then one entry per test function with name and one-line verification goal.
-- Update the comment when adding, removing, or renaming test functions.
-
 ## 6. Fixtures & Data
 
 - A fixture used by one test lives in that test.
@@ -84,7 +78,7 @@ Language-specific test framework, layout, assertions, and execution: see project
 - Independent tests: each test creates the mutable state it uses.
 - Before adding a test, search the component's tests and test data for a test of the same behavior. A new input that differs from an existing test's input only by names, by literals the code under test does not branch on, or by a construct the code under test handles on the same branch is added to that test as a named case; no new test is created.
 - Two existing tests that meet that condition are merged into one test, each input kept as a named case.
-- A test is stale when it covers a function or behavior the current design documents no longer state, tests private methods or internal state instead of a public contract, or repeats another test's input and assertion. A stale test is deleted; a reproduction test follows Reproductions.
+- A test is stale when it covers a function or behavior the current design documents no longer state, tests a private method or the internal state of a class instead of the contract of the module or class under test, or repeats another test's input and assertion. A stale test is deleted; a reproduction test follows Reproductions.
 
 ## Reproductions
 
