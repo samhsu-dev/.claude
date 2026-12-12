@@ -9,7 +9,7 @@ Extends global `code/organization.md`.
 
 ## Package Naming
 
-- Name a package directory in lowercase without underscores; a multi-word package becomes nested subpackages: `http/client.py`, not `http_client/`.
+- Name a package directory in lowercase without an underscore between words; a multi-word package becomes nested subpackages: `http/client.py`, not `http_client/`. An internal package takes the one leading underscore of Visibility.
 
 ## Package Layout
 
@@ -38,6 +38,7 @@ Extends global `code/organization.md`.
 
 | Construct | Public | Internal |
 |-----------|--------|----------|
+| Package | a tier subpackage of Public Tiers | `_package/` |
 | Module | re-exported in `__init__.py`, or a tier submodule of Public Tiers | `_module.py` |
 | Class | in `__all__` | `_ClassName` |
 | Function | in `__all__` | `_func_name` |

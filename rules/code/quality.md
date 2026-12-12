@@ -55,7 +55,9 @@ Extends global `code/quality.md`.
 - Write `X | None` and builtin generics (`list[str]`), never `Optional[X]` or `typing.List`; ruff `UP` checks it.
 - Import `Sequence`, `Mapping` and `Callable` from `collections.abc`; ruff `UP035` checks it.
 - Annotate `__init__` with `-> None`.
+- Write code for the versions `requires-python` states only: no `sys.version_info` branch, backport import or older spelling for a version below its minimum.
 - Name a `TypeVar` after its variable: `T = TypeVar("T")`; bound it (`bound=Base`) for a generic function over a type hierarchy.
+- Annotate a method that returns its own instance with `typing.Self`.
 - Declare `@overload` signatures when the return type depends on the argument type.
 - Write no `if TYPE_CHECKING:` block; break an import cycle by moving the shared names into a module that both importers import.
 
@@ -69,9 +71,9 @@ Extends global `code/quality.md`.
 | Immutable data holder, result, record, `*Config` | `@dataclass(frozen=True, slots=True)` with `tuple`, `frozenset` or `Mapping` fields |
 | Data that needs runtime validation or a JSON schema | pydantic `BaseModel` |
 | Dictionary shape of TOML or JSON input | `TypedDict` |
-| Closed set of domain values | `Enum` |
+| Closed set of domain values | `Enum`; `str, Enum` when callers compare or store a member as text; never `StrEnum`, whose `str()` returns the value |
 | Value an external interface fixes or an `@overload` selects | `Literal` |
-| Structural subtype without shared state | `typing.Protocol` with `@runtime_checkable` |
+| Structural subtype without shared state | `typing.Protocol`, with `@runtime_checkable` only where code checks it by `isinstance` |
 | Type hierarchy with shared state | `ABC` with `@abstractmethod` |
 | Distinct type without runtime cost | `NewType` |
 
@@ -108,6 +110,7 @@ Extends global `code/quality.md` API Design. Public tiers: `rules/code/organizat
 ### Extension
 
 - Define an extension point as a `typing.Protocol`; a caller replaces a collaborator (transport, clock, session, store) by passing an implementation to the constructor or function that uses it, never by patching a module attribute.
+- A class that consumers extend by subclassing lists in its design document every single-underscore attribute and method name it defines; a subclass assigns or defines none of them, and a test compares the list with the class.
 
 ### Errors
 
@@ -118,7 +121,7 @@ Extends global `code/quality.md` API Design. Public tiers: `rules/code/organizat
 
 ### Interface Changes
 
-- Change an interface by redesigning its shape and moving every call site in the same change: no parameter for one caller's case, no `*_v2` or second function beside the existing one, no compatibility shim outside a migration global `code/quality.md` API Design records.
+- Change an interface by redesigning its shape and moving every call site in the same change: no parameter for one caller's case, no `*_v2` or second function beside the existing one, no compatibility shim.
 - State the package's public tiers, `*Config`, `*Result` and `*Error` types and the caller action of each error class once, in the package design document.
 
 ## Quality Workflow
@@ -133,6 +136,7 @@ Extends global `code/quality.md` API Design. Public tiers: `rules/code/organizat
 - Run `uv run ruff check <target>`; it reports zero violations.
 - Run `uv run mypy --strict <target>`; it reports zero errors.
 - Run `uv run pytest`; every test passes.
+- Run `uv run --isolated --python <minimum> pytest` with the minimum version of `requires-python`; every test passes.
 
 ## Toolchain
 

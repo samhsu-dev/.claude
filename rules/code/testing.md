@@ -17,7 +17,7 @@ Extends global `code/testing.md`.
 ## Discovery and Naming
 
 - Name test files `test_*.py` and test functions `test_<component>_<condition>_<expected>`.
-- Write tests as plain functions that take fixtures. Replaces global `code/testing.md` Structure on classes: a `Test`-prefixed class may group the behavior families of one component, with no `__init__` and no class attribute holding state.
+- Write a test as a plain function that takes fixtures, at module level or in a `Test`-prefixed class that groups the behavior families of one component and has no `__init__` and no class attribute holding state. Replaces global `code/testing.md` Structure on classes.
 - Write no `unittest.TestCase` and no unittest assertion method.
 
 ## Partitions and Boundaries
