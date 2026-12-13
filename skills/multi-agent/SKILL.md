@@ -86,7 +86,7 @@ Dispatch open rows by layer, then by the configured precondition or chain order 
 
 - A cost row belongs to the layer of the result its cost blocks.
 - Record every blocker of a row as a dependency of that row.
-- Merge a mechanism step under `integration.merge_bar` when it is configured, otherwise when every existing test passes and the parallel run of Branch Lifecycle shows each difference owned by an open row.
+- Merge a mechanism step under `integration.merge_bar` when it is configured, otherwise when every existing test passes and the comparison of Branch Lifecycle shows each difference owned by an open row.
 - A dispatch that departs from this order records its reason on the board row.
 
 ## Boundary Questions
@@ -129,8 +129,8 @@ Task Modes determines review depth. A configured project review trigger may spec
 - Cut each worktree and branch from the `integration.branch` head, with every submodule at the commit that head records, outside the repository folder.
 - A finished part whose gate and review pass merges that day; a part that waits on a decision or another row splits into its own row, and the finished part merges without it.
 - When `integration.branch_lifetime` is configured, size tasks to fit it. Branch age counts from creation, waiting included. A branch that reaches the limit consolidates at once: its independently correct finished work merges after the required checks, the rest splits into bounded rows, or the ledger records why no safe finished slice exists. A split row is ordered after the merge of the branch's finished part; it becomes that part's prerequisite only when that part alone adds a defect no row owns.
-- A replacement of one implementation by another lands in the integration branch in steps behind one switch whose default keeps the old implementation (branch by abstraction); each task branch that holds the switch or the replacement's fixes merges within `integration.branch_lifetime`. The default flips in its own change once the comparison below shows no difference, or the user decides each remaining one; the next row removes the old implementation.
-- While both implementations exist, the gate `integration.test_tiers` selects runs both on the project's evaluation inputs and compares their outputs (parallel run); record each difference on an open row before integration, and judge the difference by `integration.merge_bar` when it is configured.
+- A replacement of one implementation by another lands in the integration branch as changes that each move every call site of the part they replace and delete that part of the old implementation in the same change, with no switch, alias or second implementation left beside the new one; each task branch of the replacement merges within `integration.branch_lifetime`.
+- Before each such change merges, the gate `integration.test_tiers` selects runs the branch and the integration head on the project's evaluation inputs and compares their outputs; record each difference on an open row before integration, and judge the difference by `integration.merge_bar` when it is configured.
 - `tools/branch_check.py` reads `integration.branch`, `integration.upstream` and `integration.branch_lifetime` and reports, at session start and after each push, the commits of `integration.branch` not yet pushed to or pulled from `integration.upstream`, and each landed, overdue or unowned task branch and removable worktree; every status pass resolves each reported item.
 - A defect's reproduction test merges into the integration branch as soon as it reproduces, disabled with the defect named, and the defect is stated as an open gap; a fix that stops leaves its evidence there, not only on its branch.
 - A fix that waits on another row stops: its branch is archived and removed, and the row names the archived commits to re-apply. When the dependency merges, the row cuts a new branch from the `integration.branch` head instead of updating the old one.
@@ -181,11 +181,16 @@ Task Modes determines review depth. A configured project review trigger may spec
 | Refutation, count run, new reader | `execution.background` at `high_effort` when `execution.background.agent` names the run kind; otherwise `execution.code_agent` |
 | Design question | `execution.design.algorithmic` for an algorithm design question; `execution.design.software` for an interface or module design question |
 
+- A run whose kind has an `execution.route.<kind>` value takes its backend, model and effort from that value under Run Backends below, in place of its row above.
 - After each launch or resume, compare the run's transcript model with the routed value; relaunch a run whose model differs.
 
 ## Run Backends
 
-A routed value names its backend and model; `execution.backends` lists the backends a project uses, in preference order. Each backend draws on its own quota; before a batch of launches, read the quota of each backend it uses and route away from one below `execution.quota_floor` when that value is configured.
+A routed value names its backend and model. `execution.backends` lists the backends a project uses and the share of the project's budget each one takes. Each backend draws on its own quota; before a batch of launches, read the quota of each backend it uses.
+
+- `execution.route.<kind>` lists the alternatives a run of that kind may take, in order of preference. Each alternative names a backend (with the Claude agent type for a Claude subagent), the models it allows and the efforts it allows.
+- A run takes the first alternative whose backend is below its budget share, and is above `execution.quota_floor` when that value is configured. It takes a later alternative only when every earlier alternative's backend is near its share or under that floor.
+- A launch that matches no alternative of its kind is refused. A launch outside the route states its reason in its brief, and the main agent reports that reason to the user.
 
 | Backend | Launch | Writes | Quota check | Completion |
 |---|---|---|---|---|
