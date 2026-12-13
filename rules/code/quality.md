@@ -143,7 +143,7 @@ Extends global `code/quality.md` API Design. Public tiers: `rules/code/organizat
 | Tool | Command | Configuration |
 |------|---------|---------------|
 | ruff | `uv run ruff format` | Formatter |
-| ruff | `uv run ruff check` | Rule sets `E`, `W`, `F`, `I`, `N`, `UP`, `B`, `C4`, `SIM` and rule `PLC2701`, with `preview = true`, `explicit-preview-rules = true` and `per-file-ignores` `"**/tests/**" = ["PLC2701"]` |
+| ruff | `uv run ruff check` | Rule sets `E`, `W`, `F`, `I`, `N`, `UP`, `B`, `C4`, `SIM`, `D`, `T10`, `T20` and rules `PLC2701`, `PLR0913`, `PLR0915`, `RET503`, `S101`, `PT009`, `PT027`, with `preview = true`, `explicit-preview-rules = true`, pydocstyle `convention = "google"`, pylint `max-args = 5`, isort `required-imports = ["from __future__ import annotations"]` and `per-file-ignores` `"**/tests/**" = ["PLC2701", "D", "S101", "PLR0913"]`. `PLR0913` refuses a sixth parameter; a fourth or fifth parameter is accepted only as a part of one identifier or its payload |
 | mypy | `uv run mypy --strict` | Type checker |
 | pytest | `uv run pytest` | Test runner |
 | pytest-cov | `uv run pytest --cov` | Branch coverage |
