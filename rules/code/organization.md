@@ -10,7 +10,7 @@ Language-specific casing, layout, and packaging: see project `.claude/rules/code
 ## File Responsibility
 
 - One responsibility per file. All types and functions in a file serve that responsibility.
-- A file over 300 lines splits along its responsibilities; a single-responsibility file over 300 lines splits that responsibility into sub-responsibilities. Exception: a standalone tool script — a single-invocation script outside the shipped package (e.g. under `tools/`) — stays one file regardless of length.
+- A file over 300 lines is checked for a second responsibility and splits along it. A single-responsibility file may stay whole above 300 lines; its change records in one sentence why the taxonomy and the abstraction give no smaller unit. Exception: a standalone tool script — a single-invocation script outside the shipped package (e.g. under `tools/`) — stays one file regardless of length.
 - Splits follow responsibility boundaries, never line count alone. A split that leaves a fragment without a nameable responsibility is wrong.
 
 ## File Naming
