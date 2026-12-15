@@ -94,24 +94,23 @@ Wait for user approval before proceeding to Step 5.
 
 ## Step 5 — Reorganize and Write Tests
 
-Apply the approved plan. Fix layout issues before writing new tests; reorganization moves test files, test methods and fixtures and updates import paths and index comments; it never changes an assertion or the input a test builds.
+Apply the approved plan. Fix layout issues before writing new tests; reorganization moves test files, test methods and fixtures and updates import paths; it never changes an assertion or the input a test builds.
 
 ### Reorganize layout issues
 
 1. **MISPLACED**: Move the test file to the mirrored path. Update imports. Run the moved test class by `integration.test_tiers`.
-2. **FRAGMENTED**: Merge the test methods for one source file into the test file at the mirrored path. Deduplicate fixtures. Update the index comment. Delete the empty originals.
-3. **OVERSIZED**: Split the test file by responsibility under `rules/code/testing.md` Layout, named by the project testing rule. Move shared fixtures into the framework's fixture mechanism. Write each new file's index comment. Delete the original file.
+2. **FRAGMENTED**: Merge the test methods for one source file into the test file at the mirrored path. Deduplicate fixtures. Delete the empty originals.
+3. **OVERSIZED**: Split the test file by responsibility under `rules/code/testing.md` Layout, named by the project testing rule. Move shared fixtures into the framework's fixture mechanism. Delete the original file.
 
 ### New test files and methods
 
-1. Create each new test file at the mirrored path with its index comment (`rules/code/testing.md` File-Level Index Comment).
+1. Create each new test file at the mirrored path.
 2. Write each assertion from the function's documented contract, under `rules/code/testing.md` Test Design, Structure, Assertions and Mocking and the project testing rule.
 
 ### Remove stale tests
 
 1. Delete the test method. A reproduction test is deleted only under `rules/code/testing.md` Reproductions.
-2. Update the index comment.
-3. Delete a test file left empty.
+2. Delete a test file left empty.
 
 ## Step 6 — Verify
 
