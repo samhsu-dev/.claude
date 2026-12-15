@@ -29,6 +29,7 @@ Language-specific naming, formatting, idioms, and complexity thresholds: see pro
 - Max 3 parameters per function. More → introduce a parameter object.
 - A statement sequence that the function's doc or a design doc names as one step is its own function named for that step.
 - Single-letter names only for loop indices, the parameter of a one-line lambda or comprehension, and type parameters.
+- A type name is a singular noun phrase stating what the type is to its users (`rules/docs/glossary.md` Naming Steps: locus plus one role noun), never the plural of the values it carries: a holder of a build step's inputs is `StepInput`, not `StepFiles`.
 - Call only own methods, parameter methods, locally created objects, direct attributes.
 - Extract two identical logic blocks into one function.
 - A function that reads one object's fields more than its own belongs with that concept. For a data-only type, put the function in the module that owns it; API Design governs data holders.
