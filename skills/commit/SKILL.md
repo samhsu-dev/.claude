@@ -59,7 +59,7 @@ For each commit, compose a message following Conventional Commits 1.0.0:
 
 Format: `type[(scope)]: description`
 
-- Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `ci`, `perf`, `build`, `style`.
+- Types: `feat`, `fix`, `refactor`, `docs`, `test`, `chore`, `ci`, `perf`, `build`, `style`, and `wip` for the red work a chain session returns (`rules/workflow/committing.md` Staging).
 - Scope, when present: noun in parentheses — `fix(parser):`, `feat(auth):`.
 - Imperative mood, lowercase after colon, no trailing period.
 - 50 characters target; the limit is `rules/workflow/committing.md`.

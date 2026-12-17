@@ -34,7 +34,7 @@ A delegated run reports a file matching no row as **unclassified** to the main a
 
 ## Step 2 — Audit Each File
 
-Read every file. Load the rule file of its type and `rules/docs/documentation.md`, and audit every requirement in them, including each rule's own exceptions and omission conditions. Record each violation with `[file:line] description`.
+Read every file. Load the rule file of its type and `rules/docs/documentation.md` (a local record loads `rules/workflow/records.md` and no other rule file), and audit every requirement in them, including each rule's own exceptions and omission conditions. Record each violation with `[file:line] description`.
 
 ## Step 3 — Cross-File Consistency
 

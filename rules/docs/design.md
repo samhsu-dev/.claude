@@ -50,7 +50,6 @@ Content boundaries and links follow `rules/docs/documentation.md` Ownership.
 - Scope of abstractions and configuration: `code/quality.md` Code Smells.
 - **DRY** — One authoritative representation per piece of knowledge; reuse of data and mechanisms: `code/quality.md` API Design.
 - **Separation of Concerns** — One concern per module, each concern in exactly one module.
-- Domain policy stays outside reusable mechanisms.
 - Method access contracts: `code/quality.md` Code Structure.
 - **Composition over Inheritance** — Contain and delegate. Inherit only for true is-a with shared state.
 - Failure signaling: `code/quality.md` Error Handling.

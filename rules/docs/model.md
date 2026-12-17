@@ -10,7 +10,7 @@ paths:
 
 ## Scope
 
-- One `model.md` per documentation module (a directory under `docs/`) meeting When Required; apply When Not Required as the exception.
+- One `model.md` per documentation module (a directory under `docs/`) that meets any one condition of When Required; apply When Not Required as the exception.
 - Same directory as paired `concept.md` and `design.md`.
 - Content boundaries and links follow `rules/docs/documentation.md` Ownership.
 

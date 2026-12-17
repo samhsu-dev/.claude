@@ -63,11 +63,11 @@ Report a repair outside the task's scope before making it: to the user in a dire
 ## Step 5 — Verify
 
 1. Run project linter — no finding beyond its recorded baseline.
-2. Run project build — compiles clean.
+2. Compile the changed code with the build or test task the project's `integration.test_tiers` permits at this point — compiles clean.
 
 ## Step 6 — Preserve the Test
 
-Keep the reproduction test under `rules/code/testing.md` Reproductions, in the layout, naming and index comment of `rules/code/testing.md` and the project testing rule.
+Keep the reproduction test under `rules/code/testing.md` Reproductions, in the layout and naming of `rules/code/testing.md` and the project testing rule.
 
 ## Step 7 — Commit
 

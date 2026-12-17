@@ -51,7 +51,7 @@ Deterministic work in scripts. Reasoning in SKILL.md.
 
 - Scripts in `scripts/`. Invoke: `${CLAUDE_SKILL_DIR}/scripts/<name> $ARGUMENTS`.
 - Scripts return structured JSON on success and error. Agent reads and presents.
-- Scripts use stdlib only. A script that needs a non-stdlib dependency documents it.
+- Scripts use the standard library by default; a script may use another dependency when its SKILL.md documents it.
 - Scripts handle errors internally. Return error objects, never crash.
 
 ## Content Rules

@@ -55,7 +55,7 @@ Read `~/.claude/rules/prompt/prompting.md`. Check each carrier against it and re
 | T3 | Highest-priority rule first within each block | Constraints |
 | T4 | Output contract stated in-prompt, fields matching the parsed schema in both directions | Output Contract |
 | T5 | Examples follow `rules/prompt/prompting.md` Examples | Examples |
-| T6 | One abstain or negative example present when the task has an abstain path | Examples |
+| T6 | One example whose output takes the abstain path present when the task has an abstain path | Examples |
 | T7 | One concept, one term across every stage sharing this preamble | Terminology |
 | T8 | Coined terms defined at first use | Terminology |
 | T9 | Common programming terms left undefined | Terminology |
@@ -67,7 +67,7 @@ Read `~/.claude/rules/prompt/prompting.md`. Check each carrier against it and re
 | T15 | No induced reasoning step on a native-thinking model | Reasoning |
 | T16 | Tool output framed as untrusted data | AI-Agent Structural Patterns |
 
-For T12, list every section each rule appears in. A rule in two sections is one rule in the wrong place, not two rules.
+For T12, list every section each rule appears in. A rule in two sections is one rule in the wrong place, not two rules, except a repetition an eval on the exact target model shows to improve adherence (`rules/prompt/prompting.md` Information Placement).
 
 For T14, name the sentence and state what the model derives without it. A sentence the model needs but could not derive stays.
 

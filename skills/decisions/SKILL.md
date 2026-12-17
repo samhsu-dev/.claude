@@ -12,7 +12,7 @@ The user-authority conditions are `rules/workflow/decisions.md` Authority.
 - Triage each item as agent-decidable or user-decidable. Give a one-clause reason.
 - For an item no user-authority condition covers, public API shape, signatures, field names and result types included, the agent chooses one option and records the chosen option, the evidence deciding it and the rejected alternative.
 - A unique option matching every reference example is agent-decidable unless a user-authority condition applies.
-- Behavior-equivalent naming choices follow the glossary at `glossary.path` and `rules/docs/glossary.md` Naming Steps. A name derived from an existing type identifier needs no user question.
+- Behavior-equivalent naming choices follow the glossary at `glossary.path` and `rules/docs/glossary.md` Naming Steps. A name derived from an existing type identifier needs no user question unless it already names another glossary concept; that collision follows `rules/docs/glossary.md`.
 - The agent revises a user decision outside the core principles when reference output refutes the decided sentence or when an agent derived that sentence from another decided sentence that still holds; the user decides every other revision.
 - Keep mechanism details with the agent when they follow from a core choice. Ask the user only that core choice, in plain words, with one example.
 
@@ -30,7 +30,7 @@ The user-authority conditions are `rules/workflow/decisions.md` Authority.
 ## Decision Runs
 
 - The chain session of a task decides each agent-decidable item inside that task, in its own context, with a short rationale: the chosen option, the evidence deciding it and the rejected alternative. It verifies the choice against Solution Checks in that task, with no viewpoints and no refutation run.
-- Draft an open choice in its owning resident or chain context. A Simple or Routine choice that requires user authority goes directly to the user with relevant options and evidence; it creates no separate design or refutation run.
+- Draft an open choice in its owning resident or chain context. A Simple or Routine choice that requires user authority goes directly to the user with relevant options and evidence; it creates no separate design or refutation run beyond the design check a project `execution.design.check` value requires.
 - Record each open core question in the decision log when it is found, and queue its evidence gathering or draft at once under skill `multi-agent` Dispatch.
 - Route an unresolved user-decidable core choice in Full through the design and refutation procedure below. Its drafter weighs the affected viewpoints. `viewpoints` supplies the selected roles and their exact project focuses. Each viewpoint is a section that ends with its own option and recommendation.
 - The drafter then lists the disagreements and the evidence deciding each, followed by the decision draft and its record draft.

@@ -80,7 +80,7 @@ Run the required benchmark suite and affected checks after each candidate's chan
 | Improved | Accepted constraints hold | **KEEP** |
 | Improved | An accepted constraint regresses | **KEEP** when an existing decision authorizes the tradeoff; otherwise ask the user |
 | No change | No regression | **KEEP** if bug fix, **SKIP** if pure optimization |
-| Degraded | Any | **REVERT** |
+| Degraded | Any | **REVERT**; this row does not apply to a bug fix, which is **KEEP** with the degradation reported |
 
 Revert a committed change with a new revert commit and an uncommitted change by inspecting `git diff` and editing the files back (skill `commit`).
 
