@@ -28,7 +28,7 @@ A prompt carries each section below that has content. The order is a default; an
 
 ## Information Placement
 
-- One kind of information has one section. A rule, its scope, its exceptions, and its illustrations sit in the section that owns the rule.
+- One kind of information has one section. A rule, its scope, its exceptions, and a one-sentence illustration sit in the section that owns the rule; a full example with input and output goes in the Examples section.
 - A rule occurs only in its owning section. A repetition stays only where an eval on the exact target model shows it improves adherence.
 - A section that exists to hold the exception to a rule stated elsewhere is a patch. Fold it into the rule.
 - A prompt states only what the model cannot derive: our policy, our environment, our data's provenance, our measured frequencies. Domain facts and common terms the model already applies are omitted.

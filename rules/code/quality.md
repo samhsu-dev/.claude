@@ -91,8 +91,8 @@ Language-specific naming, formatting, idioms, and complexity thresholds: see pro
 
 ## Input Contract & Invariants
 
-- Each public function's allowed input set is stated in its design-doc Function Specification Input and checked at entry; caller misuse raises.
-- Single validation point for the allowed input set at the system or trust boundary; a violation raises/throws. Core logic accepts verified data only; never re-validate that data deep inside code.
+- Each public function's allowed input set is stated in its design-doc Function Specification Input.
+- Input checks are made only in public functions at a trust boundary; a violation raises/throws. Inside one trust boundary the check is not repeated: core logic accepts verified data only and never re-validates it.
 - Invariants as executable checks, not comments.
 - Single access path for optional/variant fields.
 - Same violation → same exception type at same layer.

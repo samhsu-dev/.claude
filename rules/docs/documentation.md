@@ -74,4 +74,4 @@ These rules apply when a product spans several repositories: a main repository a
 - The repository that defines a concept owns its design text. Ownership above applies within each repository; another repository links the owner and never restates it.
 - Links and term references point only along the dependency direction: from the main repository to a submodule, and from a submodule to a repository it depends on; never back. A library's documents read standalone.
 - The main repository links into a submodule by relative path.
-- A submodule links to a repository it depends on by the absolute URL of the target file at the release tag of the dependency version its build declares.
+- A submodule links to a repository it depends on by the absolute URL of the target file at the release tag of the dependency version its build declares; when the build pins the dependency by commit (for example in `gradle/libs.versions.toml`), the link uses that same commit.

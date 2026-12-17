@@ -29,7 +29,7 @@ A unit of work is a request, job, task or consumed message.
 
 - Every unit of work emits one summary record at completion carrying its identifiers, outcome, and duration on every exit path: success, handled failure, abort.
 - Every call to an external system (network, database, subprocess) is recorded with target, duration, and result — as its own record or as fields on the unit-of-work summary.
-- Records report completed outcomes. A start record whose only field is the operation name is TRACE. Exception: an operation that calls an external process or network, or runs under a resource bound of `code/resource-bounds.md`, logs its start at INFO, so the absence of its completion record is diagnosable.
+- Records report completed outcomes. A start record whose only field is the operation name is TRACE. Exception: an operation that calls an external process or network, or runs under a resource bound of `code/resource-bounds.md`, logs its start at INFO, so the absence of its completion record is diagnosable; inside a loop that exception does not apply and High-Frequency Paths governs.
 
 ## Error Records
 
@@ -54,7 +54,7 @@ A unit of work is a request, job, task or consumed message.
 ## High-Frequency Paths
 
 - Outside the TRACE exception below, log state transitions, not iterations; a record emitted once per call of a function that a loop calls is a per-iteration record.
-- Aggregate at loop exit. Exception: per-iteration diagnostics use TRACE with the frequency bound below, never DEBUG.
+- Logging inside a loop uses TRACE, with the frequency bound below and never DEBUG. A loop writes one INFO record at its start (operation name and element count) and one aggregated record at its end.
 - Rate-limit or sample repeatable diagnostics above one record per second. Required unit summaries and failure outcomes remain complete.
 
 ## Record Content

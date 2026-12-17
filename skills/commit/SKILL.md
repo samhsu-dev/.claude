@@ -41,7 +41,7 @@ Group files into **one or more logical commits** by **concept first, role second
 | 5 | Documentation |
 | 6 | Tests |
 
-Skip empty groups. A single concept splits into multiple role-ordered commits when the tree is runnable after each of them, applied in role order; collapse to one commit only when the change is atomic — a move/rename or interlocking edit whose halves are not independently runnable.
+Skip empty groups. A single concept splits into multiple role-ordered commits when the tree is runnable after each of them, applied in role order; collapse to one commit only when the change is atomic — a move/rename or interlocking edit whose halves are not independently runnable — or when it is a bug fix, which is one commit with its reproduction test.
 
 ### When concepts are entangled in shared files
 
