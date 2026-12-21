@@ -33,6 +33,7 @@ Language-specific naming, formatting, idioms, and complexity thresholds: see pro
 - Call only own methods, parameter methods, locally created objects, direct attributes.
 - Extract two identical logic blocks into one function.
 - A function that reads one object's fields more than its own belongs with that concept. For a data-only type, put the function in the module that owns it; API Design governs data holders.
+- A type holds only the members its concept lets a reader who knows the concept predict; a function the concept does not predict moves to the type or module whose concept does.
 - A group of two or more arguments or fields passed together at two or more call sites becomes a type.
 
 ## No Stale Code
@@ -127,7 +128,7 @@ Language-specific naming, formatting, idioms, and complexity thresholds: see pro
 - A call reads without its declaration. A literal whose meaning the call does not show (a bare `true`, `false`, `null` or number) is passed by name, or its parameter becomes an enum or an options type.
 - A setting has a default that serves the common case, so a caller it does not concern never names it.
 - A signature names what its function's job needs. A parameter, field or setting enters an interface in the change that adds its first reader; a value threaded through signatures that nothing reads is speculative generality.
-- One concern has one mechanism. Before adding a parameter style, options type, dispatch, registry, result or error shape, find how sibling code handles the same concern and reuse it; a genuine difference is named in the design document.
+- One concern has one mechanism. Before adding a parameter style, options type, dispatch, registry, result or error shape, find how sibling code handles the same concern and reuse it; a genuine difference is named in the design document. A mechanism such as an atomic update is owned by one abstraction that every call site uses; no call site wraps the mechanism itself.
 - One service has one interface. A function or algorithm is reached through one entry; a second entry offering the same service merges into the owner the design names, and its callers move to that owner. The change that adds a new implementation removes the one it replaces.
 - Components of one kind share one interface shape: construction, entry verbs, parameter order, input and result conventions, synchronous or asynchronous invocation, completion and cancellation ownership, and glossary vocabulary. Name and justify a component-specific difference in the design document.
 - A data holder defines only methods that compute a value from its own fields; behavior that performs I/O or uses another type lives in functions of the module that owns the type.

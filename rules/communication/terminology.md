@@ -14,6 +14,7 @@ These rules bind every surface the agent writes: chat replies, briefs to agents,
 - Name a technical concept by its technical term or a plain clause; use the words of its own domain, with no metaphor from an unrelated domain.
 - Use the terms, labels and metaphors the codebase already uses; select an existing source name under `rules/docs/glossary.md` Name Sources and Naming Steps.
 - Translate a term across languages by its meaning. The project parameter `terminology.substitutions` supplies forbidden words, replacements, scope and exemptions. `hooks/doc_check.py` reports each use of a forbidden word outside its exemptions in written files. A substitution marked `check: review` applies only where the text is about its subject; review checks it and the hook skips it.
+- Write each reply, question, option and report to the user in the language `terminology.reply_language` names, when that value is configured, with each technical term in its established spelling.
 
 ## Established Terms
 

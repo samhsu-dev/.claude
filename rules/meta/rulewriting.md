@@ -58,6 +58,7 @@ paths:
 - Give each rule one authoritative location. Before adding a sentence, search for one that already states the fact and extend it.
 - A change to a rule rewrites its owning command with all its conditions. The check of each condition runs at the action it governs; when a program cannot decide the condition, that action prints the command.
 - A change to a rule fact updates, in the same change, every skill, hook and project value of the Claude and the Codex configuration repositories and of both native project roots (`.claude/rules/project/`, `.codex/rules/project/`) that cites or implements it, together with the rule's counterpart in the other host, found by searching them for the rule's file name, section heading and parameter names.
+- Where a Claude rule file and its Codex counterpart differ in content, the `.claude` wording holds and the `.codex` file is edited to match; host-specific mechanics (invocation syntax, `paths:` loading, skill frontmatter, tool names) stay per host.
 
 ## Content
 

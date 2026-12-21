@@ -47,6 +47,7 @@ Coordinate delegated work as the main agent. Hard limits: `rules/workflow/multi-
 - A resident that restarts or is replaced under the conditions above leaves a handoff file in its run directory.
 - A read-only run whose result is an edit of the files it read continues in the same session under a write profile; a new session takes the edit only for independence (review, refutation, new reader), an exhausted context, or parallel write sets one session cannot carry. Reproduce a defect row on the current integration head inside that row's preparation session and record the input and result before the first edit; close the row, or add regression coverage, when it no longer reproduces.
 - The implementing session fixes a reviewed diff; the reviewer stays read-only. A read-only audit of documents applies its own findings, continued under a write profile one document area at a time after the running writers of that area; a finding that changes the meaning of a decided sentence goes to the main agent before the edit.
+- Run an audit of code or documents as a subagent run that reads each assigned file from its first line to its last, in slices when the files exceed one context, and lists each file and line range read in a coverage file of its run directory. A text search is no audit; it only finds the callers of a symbol the run has read.
 
 ## Dispatch
 
@@ -126,7 +127,7 @@ Task Modes determines review depth. A configured project review trigger may spec
 
 ## Branch Lifecycle
 
-- Cut each worktree and branch from the `integration.branch` head, with every submodule at the commit that head records, outside the repository folder.
+- Cut each worktree and branch from the `integration.branch` head, with every submodule at the commit that head records, outside the repository folder; `integration.candidate_base`, when configured, names the other base a part may take.
 - A finished part whose gate and review pass merges that day; a part that waits on a decision or another row splits into its own row, and the finished part merges without it.
 - When `integration.branch_lifetime` is configured, size tasks to fit it. Branch age counts from creation, waiting included. A branch that reaches the limit consolidates at once: its independently correct finished work merges after the required checks, the rest splits into bounded rows, or the ledger records why no safe finished slice exists. A split row is ordered after the merge of the branch's finished part; it becomes that part's prerequisite only when that part alone adds a defect no row owns.
 - A replacement of one implementation by another lands in the integration branch as changes that each move every call site of the part they replace and delete that part of the old implementation in the same change, with no switch, alias or second implementation left beside the new one; each task branch of the replacement merges within `integration.branch_lifetime`.
