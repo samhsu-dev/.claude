@@ -34,7 +34,7 @@ The user-authority conditions are `rules/workflow/decisions.md` Authority.
 - Record each open core question in the decision log when it is found, and queue its evidence gathering or draft at once under skill `multi-agent` Dispatch.
 - Route an unresolved user-decidable core choice in Full through the design and refutation procedure below. Its drafter weighs the affected viewpoints. `viewpoints` supplies the selected roles and their exact project focuses. Each viewpoint is a section that ends with its own option and recommendation.
 - The drafter then lists the disagreements and the evidence deciding each, followed by the decision draft and its record draft.
-- A Full core-choice draft takes one refutation run on `execution.background` at `high_effort` in a fresh context. Its only substantive inputs are the question, the evidence file and the candidate rule; it receives no design reasoning.
+- For each Full core-choice draft, run one refutation in a fresh context under skill `multi-agent` Model Routing. Use only backends the project permits for core choices. Its only substantive inputs are the question, the evidence file and the candidate rule; it receives no design reasoning.
 - The refutation tries to refute the rule through counterexamples, invariants and cost counts, including security and precision consequences. It cites reference input and complete output, a decided sentence, or a code line.
 - The drafter and the refutation apply Solution Checks.
 - Return a refutation that holds to the drafter once. Then present the item to the user in Question Format with each supported position: the refutation that still holds and each viewpoint that still disagrees.
@@ -67,9 +67,9 @@ The user-authority conditions are `rules/workflow/decisions.md` Authority.
 ## Question Format
 
 - Send or list a question only after recording its authority (Authority above), the searches of the decided documents, the directives and the transcripts with their results, and the question with its evidence.
-- Open with every affected recorded constraint with its decision entry and recording commit, then every recorded edge case with its example.
+- State the affected constraints and link the evidence file listing every decision entry, recording commit and recorded edge case with its example.
 - Name the documents and commits reviewed.
-- Every question and option list includes a minimal example, its expected result and supporting evidence; include complete reference output when a reference run supplies that evidence.
+- Show one minimal example and its expected result per question in chat. Link the complete evidence for all options, including the full reference output when available.
 - Each option states its observable result and effects on required quality and resource constraints against the current design, using configured metrics and phases.
 - The recommendation states the tradeoff between result quality and growth that selects it.
 - Each option states that it keeps earlier decisions or quotes each sentence it changes with its commit.

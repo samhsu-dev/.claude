@@ -19,7 +19,7 @@ Sections in this order:
 | **Function Specifications** | Per function: **name(signature)** — Responsibility; Behavior; Input; Output; errors. Omit if none. |
 | **Exception / Error Types** | Each type and when raised. |
 | **Caller Examples** | Each new or changed service interface: one caller example covering construction, invocation and result access through the intended API. |
-| **Open Gaps** | Undecided points, each stated as an open question, a performance risk of the mechanism included; and decided behaviors the code lacks or contradicts, each with the behavior, code symbol and deciding model or spec section. Omit if none. |
+| **Open Gaps** | Undecided points, each stated as an open question, a performance risk of the mechanism included; and decided behaviors the code lacks or contradicts, each with the behavior, code symbol and deciding model or spec section (the deciding design section for dispatch-only code when both model and spec are optional and absent). Omit if none. |
 
 Keep decided design text when no caller exists yet.
 

@@ -2,7 +2,6 @@
 name: update-tests
 description: Audit test coverage against design docs, add missing tests, remove stale tests. Use when the user asks to update, add, or audit tests.
 allowed-tools:
-  - Bash
   - Read
   - Write
   - Edit
@@ -30,7 +29,7 @@ Determine scope from `$ARGUMENTS`:
 Then for the resolved scope:
 
 1. List all source files in scope.
-2. List all existing test files: map each source path to its test mirror per project layout.
+2. Map source files to components and each component to its test files by responsibility under the project layout.
 3. List all design docs: find `docs/**/design.md` and `docs/**/design-*.md` for the matching module. If the scope is a subdirectory of a module, walk up to find the nearest `docs/` with design files.
 
 ## Step 2 — Read Design Docs First
@@ -52,13 +51,13 @@ Extract a contract list per public function/class:
 
 ## Step 3 — Coverage Audit
 
-Audit each source file in scope against `rules/code/testing.md`, the project testing rule and the contract list from Step 2. Record each finding with its label:
+Audit each component in scope against `rules/code/testing.md`, the project testing rule and the contract list from Step 2. Record each finding with its label:
 
 | Label | Finding | Standard |
 |-------|---------|----------|
-| **MISSING** | Source file without a test file | `rules/code/testing.md` Layout |
-| **MISPLACED** | Test file outside the mirrored path; record current and expected path | `rules/code/testing.md` Layout; project testing rule |
-| **FRAGMENTED** | Several test files for one source file not split by responsibility; record the paths to consolidate | `rules/code/testing.md` Layout |
+| **MISSING** | Component without a test file | `rules/code/testing.md` Layout |
+| **MISPLACED** | Test outside its component’s expected location. Record both paths. | `rules/code/testing.md` Layout and project testing rule |
+| **FRAGMENTED** | Multiple files for a component beyond the responsibility split allowed by Layout | `rules/code/testing.md` Layout |
 | **OVERSIZED** | Test file over the size limit; record the recommended split by responsibility | `rules/code/testing.md` Layout; `rules/code/organization.md` File Responsibility |
 | **UNCOVERED** | Public function or class of the contract list without a test | Step 2 contract list |
 | **GAP** | Contract without a test for one category: documented behavior, equivalence class, boundary value, error case, documented exception, `model.md` invariant, `spec.md` edge case | `rules/code/testing.md` Test Design; Step 2 contract list |
@@ -75,7 +74,7 @@ Output a structured plan:
 - FRAGMENTED: <Path1>, <Path2> → consolidate into <TargetPath>
 - OVERSIZED: <TestFile> (N lines) → split into <File1>, <File2>, ...
 ### Missing Test Files
-- <SourceFile> → create <TestFile>
+- <Component> → create <TestFile>
 ### Uncovered Public Functions
 - <SourceFile:function> → add tests in <TestFile>
 ### Coverage Gaps
@@ -83,7 +82,7 @@ Output a structured plan:
 ### Stale Tests
 - <TestFile:testMethod> — reason: <why stale>
 ### Summary
-- Source files: N
+- Components: N
 - Test files: N existing, N to create, N to move, N to consolidate
 - Public functions: N total, N covered, N uncovered
 - Gaps: N
@@ -98,13 +97,13 @@ Apply the approved plan. Fix layout issues before writing new tests; reorganizat
 
 ### Reorganize layout issues
 
-1. **MISPLACED**: Move the test file to the mirrored path. Update imports. Run the moved test class by `integration.test_tiers`.
-2. **FRAGMENTED**: Merge the test methods for one source file into the test file at the mirrored path. Deduplicate fixtures. Delete the empty originals.
+1. **MISPLACED**: Move the test file to the component’s expected path. Update imports. Run the moved test class by `integration.test_tiers`.
+2. **FRAGMENTED**: Consolidate each component’s tests at its expected paths, preserving required responsibility splits. Deduplicate fixtures and delete empty originals.
 3. **OVERSIZED**: Split the test file by responsibility under `rules/code/testing.md` Layout, named by the project testing rule. Move shared fixtures into the framework's fixture mechanism. Delete the original file.
 
 ### New test files and methods
 
-1. Create each new test file at the mirrored path.
+1. Create test files by component under `rules/code/testing.md` Layout.
 2. Write each assertion from the function's documented contract, under `rules/code/testing.md` Test Design, Structure, Assertions and Mocking and the project testing rule.
 
 ### Remove stale tests
@@ -127,7 +126,7 @@ Apply the approved plan. Fix layout issues before writing new tests; reorganizat
 - CONSOLIDATED: <Path1>, <Path2> → <TargetPath>
 - SPLIT: <OversizedFile> → <File1>, <File2>, ...
 ### Created
-- <TestFile> — N tests for <SourceFile>
+- <TestFile> — N tests for <Component>
 ### Added
 - <TestFile:testMethod> — covers <function> <category>
 ### Removed (stale)

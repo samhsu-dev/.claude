@@ -2,7 +2,7 @@
 name: perf
 description: Run the measurement-driven performance optimization pipeline. Use when the user asks to optimize, benchmark, or profile.
 allowed-tools:
-  - Bash
+  - Bash(git diff)
   - Read
   - Write
   - Edit
@@ -63,7 +63,7 @@ Run the project's benchmark suite and the Step 1 counters. Capture fresh numbers
 For each approved candidate, in priority order:
 
 1. One candidate at a time, under `rules/workflow/performance.md`.
-2. Edit only the files the candidate's File(s) field names, and commit the candidate as its own commit.
+2. Edit only the candidate’s listed files and commit the source before measurement as `perf(<ID>): <title>` under `rules/workflow/committing.md`.
 3. Note exact files touched.
 
 ## Step 5 — Measure
@@ -75,12 +75,15 @@ Run the required benchmark suite and affected checks after each candidate's chan
 
 ## Step 6 — Decide
 
+Ask the user before retaining any regression of an accepted constraint without an existing decision authorizing it, including a regression on a tied target metric. Apply the table only within that authority.
+
 | Target metric | Other metrics | Decision |
 |--------------|---------------|----------|
 | Improved | Accepted constraints hold | **KEEP** |
 | Improved | An accepted constraint regresses | **KEEP** when an existing decision authorizes the tradeoff; otherwise ask the user |
 | No change | No regression | **KEEP** if bug fix, **SKIP** if pure optimization |
-| Degraded | Any | **REVERT**; this row does not apply to a bug fix, which is **KEEP** with the degradation reported |
+| No change | Regression | Ask about an unauthorized constraint loss before retaining a fix. SKIP a pure optimization. |
+| Degraded | Any | REVERT a pure optimization. Report the measured loss for a bug fix and KEEP if accepted constraints hold or the tradeoff is authorized. |
 
 Revert a committed change with a new revert commit and an uncommitted change by inspecting `git diff` and editing the files back (skill `commit`).
 
@@ -104,9 +107,9 @@ After each round, update Remaining Known Bottlenecks and Key Insights.
 ## Key Insights
 ```
 
-## Step 8 — Commit
+## Step 8 — Resolve the measured commit
 
-Commit under `rules/workflow/performance.md`. Use `/commit` skill or stage manually:
+Use the `commit` skill or stage files individually under `rules/workflow/committing.md` for a revert.
 
-- **KEEP**: `perf(<ID>): <title>` — stage source only; keep the module task doc uncommitted.
-- **REVERT**: revert through a new commit; record the result in the uncommitted module task doc.
+- **KEEP** retains the measured commit. Leave the module task doc uncommitted.
+- **REVERT** and **SKIP** require a new revert commit. Record the result in the uncommitted module task doc.

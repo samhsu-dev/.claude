@@ -78,7 +78,7 @@ No open question lives here; an undecided point goes to the Open Gaps section of
 
 - Headings, bullet points, bold text, diagrams for structure.
 - Paragraphs: 2–4 sentences.
-- No modifiers such as "properly", "easily", "simply", "just"; no redundancy.
+- State each concept once in direct language.
 - Audience: researchers and developers.
 
 ### Diagrams

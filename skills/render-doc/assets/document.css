@@ -166,7 +166,7 @@ a.src::after {
   font-family: var(--sans);
   font-size: 0.64rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--heritage);
   margin: 0 0 0.55rem;
@@ -385,7 +385,7 @@ figcaption .row-id {
 .table-block .caption b {
   font-weight: 600;
   color: var(--heritage);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   font-size: 0.63rem;
   margin-right: 0.4rem;
@@ -403,7 +403,7 @@ thead th {
   text-align: left;
   font-weight: 600;
   font-size: 0.65rem;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--heritage);
   padding: 0 1rem 0.42rem 0;

@@ -7,7 +7,6 @@ allowed-tools:
   - Edit
   - Grep
   - Glob
-  - Bash
 argument-hint: "[path to a prompt carrier file or directory]"
 ---
 
@@ -38,7 +37,7 @@ Read the JSON and map it onto these checks:
 
 | ID | Check | Fails when |
 |----|-------|-----------|
-| M1 | Rule duplication | `repeatedGrams` holds a content phrase outside a rule-to-example pair |
+| M1 | Possible rule duplication | Flag `repeatedGrams` content outside rule-to-example pairs pending T12 |
 | M3 | Emphasis inflation | `emphasisWords` is non-empty |
 | M4 | Corpus leakage | any `corpusLeakage.tokens[].corpusOccurrences` exceeds 0 |
 
@@ -50,17 +49,17 @@ Read `~/.claude/rules/prompt/prompting.md`. Check each carrier against it and re
 
 | ID | Check | Source rule |
 |----|-------|-------------|
-| T1 | Sections present and in taxonomy order | Section Taxonomy and Order |
+| T1 | Include every applicable section in taxonomy order unless exact-model evidence satisfies the alternative order or merger test | Section Taxonomy and Order |
 | T2 | Constraints grouped into blocks, not a flat imperative list | Constraints |
 | T3 | Highest-priority rule first within each block | Constraints |
 | T4 | Output contract stated in-prompt, fields matching the parsed schema in both directions | Output Contract |
 | T5 | Examples follow `rules/prompt/prompting.md` Examples | Examples |
 | T6 | One example whose output takes the abstain path present when the task has an abstain path | Examples |
-| T7 | One concept, one term across every stage sharing this preamble | Terminology |
+| T7 | One concept, one term across every stage sharing this preamble | `rules/communication/terminology.md` Established Terms |
 | T8 | Coined terms defined at first use | Terminology |
 | T9 | Common programming terms left undefined | Terminology |
-| T10 | Shared rules stated once in the preamble, not copied per stage | Terminology |
-| T11 | Section 10 holds the anchor query and no new rule | Section Taxonomy and Order |
+| T10 | Shared rules stated once in the preamble, not copied per stage | Multi-Stage Consistency |
+| T11 | End with the anchor query and keep new rules out of Final, including in a merged section | Section Taxonomy and Order |
 | T12 | One kind of information in one section, with its scope, exceptions, and illustrations | Information Placement |
 | T13 | No section exists solely to hold the exception to a rule stated elsewhere | Information Placement |
 | T14 | Nothing stated that the model already derives | Information Placement |
@@ -120,16 +119,17 @@ Wait for user approval before Step 6.
 
 ## Step 7 — Measure
 
-1. Run the project's accuracy evaluation three times on the edited prompt.
-2. Copy the per-row output file after each run, before the next run overwrites it. Verify the copied file holds the run's rows.
-3. Compare against the recorded baseline on the deterministic subset: rows whose verdict is stable across the baseline runs.
-4. State the decision criteria before reading the results.
+1. State the decision criteria before reading the results.
+2. Run the project's accuracy evaluation three times on the edited prompt.
+3. Copy the per-row output file after each run, before the next run overwrites it. Verify the copied file holds the run's rows.
+4. Compare against the recorded baseline on the deterministic subset: rows whose verdict is stable across the baseline runs.
 
 | Target metric | Other metrics | Decision |
 |---------------|---------------|----------|
 | Improved | No regression | KEEP |
-| Improved | Regression on a stable-correct row | REVERT |
-| No change | No regression | REVERT, the edit is unproven |
+| Improved | Any regression, including a lost stable-correct row | REVERT |
+| No change | No regression | KEEP only a deletion required by Information Placement, otherwise REVERT |
+| No change | Any regression, including a lost stable-correct row | REVERT |
 | Degraded | Any | REVERT |
 
 Revert a committed change with a new revert commit and an uncommitted change by inspecting `git diff` and editing the files back (skill `commit`).
@@ -142,6 +142,6 @@ Append to the module task doc `docs/todo/<module>.md`: the ID fixed, the edit, t
 
 ## Rules
 
-- Scripts produce the inputs of M1, M3 and M4; the only reading step is M1's exclusion of a `repeatedGrams` entry whose two occurrences are a rule and its example.
+- Use script results for M1, M3 and M4. Exclude rule-to-example pairs from M1 and clear a remaining flag only with the exact-model evidence documented under T12.
 - One edit, one measurement. Never batch edits and measure once; attribution is unrecoverable.
 - Corpus leakage found after a measurement invalidates that measurement. Re-baseline before comparing.

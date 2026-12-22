@@ -2,7 +2,9 @@
 name: commit
 description: Stage and commit current changes following Conventional Commits and multi-agent git safety rules. Use when the user asks to commit.
 allowed-tools:
-  - Bash
+  - Bash(git status)
+  - Bash(git diff)
+  - Bash(git diff --cached)
   - Read
   - Grep
   - Glob
@@ -17,13 +19,13 @@ Run the commands of items 1 to 3 in parallel:
 
 1. `git status` — list all modified, staged, and untracked files.
 2. `git diff` and `git diff --cached` — see staged + unstaged changes.
-3. `git log --oneline -10` — recent commit messages for style reference.
+3. Read `git log --oneline -10` for style and count changed files separately for each of the last 20 commits with `git log -20 --format="%H" --shortstat --diff-merges=first-parent` for the median.
 
 ### Scope self-check
 
 - Count the distinct concepts the changes serve, not the files: changes across 3 or more unrelated modules, one file mixing edits of different features or fixes, or a change set with more than 3 times the median file count of the last 20 commits each indicate more than one concept.
 - When the tree spans more than one unrelated concept, tell the user how many concepts you detect and that `workflow/committing.md` Staging commits each task once its tree is runnable, then commit the best grouping available.
-- A concept touching more than 15 files, or more than 3 times the median file count of the last 20 commits, is split into the Step 2 role-ordered commits, each leaving the tree runnable; it stays one commit only when atomic (Step 2), and you then tell the user why it could not be split.
+- A concept touching more than 15 files, or more than 3 times the median file count of the last 20 commits, is split into the Step 2 role-ordered commits, each leaving the tree runnable; keep an atomic change or a bug fix with its reproduction test together under Step 2 and explain the grouping.
 
 ## Step 2 — Classify Changes
 
@@ -84,7 +86,8 @@ Format: `type[(scope)]: description`
 For each logical commit, in order:
 
 1. Stage specific files by name.
-2. Create the commit using a HEREDOC:
+2. Compare `git diff --cached` and `git status` with the intended files and hunks immediately before each commit. Stop and report unrelated staged content without changing it.
+3. Create the commit using a HEREDOC:
 
 ```text
 git commit -m "$(cat <<'EOF'
@@ -97,14 +100,14 @@ EOF
 )"
 ```
 
-1. Run `git status` after each commit to verify.
+After each commit, run `git status` to verify.
 
 ## Step 5 — Verify
 
 After all commits:
 
 1. `git log --oneline -N` (where N = number of new commits) — verify subjects.
-2. Confirm each commit builds and its affected tests pass.
+2. Confirm each commit builds and its affected tests pass. For a failing chain handoff under Staging, verify the `wip:` subject and document the failures and unfinished checks.
 
 ## Safety Rules (multi-agent environment)
 

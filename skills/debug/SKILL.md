@@ -2,7 +2,6 @@
 name: debug
 description: Investigate and fix a bug using the reproduce-first protocol. Use when the user reports a bug, test failure, or unexpected behavior.
 allowed-tools:
-  - Bash
   - Read
   - Write
   - Edit
@@ -23,7 +22,7 @@ Gather information from `$ARGUMENTS` and conversation context:
 
 ## Step 2 — Reproduce
 
-Write a minimal failing test that triggers the reported behavior.
+Use the minimal failing test from the role assigned under skill `chain-session` Work Loop step 5. Write it yourself only when no test role is assigned.
 
 - Place and name it under `rules/code/testing.md` §3 Layout and §5 Structure and the project testing rule.
 - One assertion targeting the exact failure.
@@ -54,7 +53,7 @@ Check these first:
 
 ## Step 4 — Fix
 
-1. Fix the root cause. One change addressing one fault and its other instances (`rules/workflow/change-policy.md` Correctness and Verification).
+1. Apply the three cases in `rules/workflow/change-policy.md` Correctness and Verification. For missing implementation, stop after the disabled reproduction and board record. For implemented behavior, repair the cause and its other in-scope instances.
 2. Run the reproduction test. Confirm it passes.
 3. Run the tests skill `chain-session` Work Loop step 7 requires.
 
@@ -84,7 +83,7 @@ Output a summary:
 **Root cause**: <what was wrong and why>
 **Fix**: <what changed>
 **Test**: <test name and file>
-**Verification**: tests pass / linter clean / build clean
+**Verification** — Report actual test and build results, new linter findings against the recorded baseline and checks that could not run.
 ```
 
 ## Rules

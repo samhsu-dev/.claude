@@ -19,13 +19,13 @@ A project value file keeps the fixed headings and formats the tools read. Parsed
 
 | Parameters | Project owner under `rules/project/` | Consuming rule |
 |---|---|---|
-| `paths`; `algorithm`; `usage_corpus`; `scoring_corpus`; `viewpoints` | `decisions.md` | `rules/workflow/decisions.md`; `skills/decisions/SKILL.md`; `skills/multi-agent/SKILL.md` |
-| `reference`; `evidence` | `evidence.md` | `rules/workflow/decisions.md`; `skills/decisions/SKILL.md`; `tools/evidence_rows.py` |
+| `paths`; `algorithm`; `usage_corpus`; `scoring_corpus`; `viewpoints` | `decisions.md` | `rules/workflow/decisions.md`; `rules/workflow/records.md`; `rules/code/testing.md`; `skills/decisions/SKILL.md`; `skills/multi-agent/SKILL.md` |
+| `reference`; `evidence` | `evidence.md` | `skills/decisions/SKILL.md`; `tools/evidence_rows.py` |
 | `domain`; `terminology` | `terminology.md` | `rules/communication/terminology.md`; `hooks/doc_check.py` |
 | `glossary` | `glossary.md` | `rules/docs/glossary.md`; `rules/communication/terminology.md`; `skills/decisions/SKILL.md`; `skills/update-docs/SKILL.md`; `tools/codex_rules.py` |
 | `bibliography` | `bibliography.md` | `rules/docs/bibliography.md`; `hooks/doc_check.py` |
 | `readme` | `readme.md` | `rules/docs/readme.md` |
-| `integration` | `integration.md` | `rules/workflow/git-safety.md`; `skills/multi-agent/SKILL.md`; `skills/chain-session/SKILL.md`; `skills/debug/SKILL.md`; `skills/update-codes/SKILL.md`; `skills/update-tests/SKILL.md`; `skills/update-prompts/SKILL.md`; `tools/branch_check.py` |
+| `integration` | `integration.md` | `rules/workflow/git-safety.md`; `rules/workflow/change-policy.md`; `rules/workflow/decisions.md`; `rules/workflow/multi-agent.md`; `skills/multi-agent/SKILL.md`; `skills/chain-session/SKILL.md`; `skills/debug/SKILL.md`; `skills/update-codes/SKILL.md`; `skills/update-tests/SKILL.md`; `skills/update-prompts/SKILL.md`; `tools/branch_check.py` |
 | `agent_prompt` | `prompts.md` | `rules/prompt/prompting.md` |
 | `completion` | `completion.md` | `skills/chain-session/SKILL.md` |
 | `profile` | `profile.md` | Native entry points; installation |

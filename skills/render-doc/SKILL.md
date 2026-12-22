@@ -1,7 +1,7 @@
 ---
 name: render-doc
 description: Render a Markdown document as a self-contained editorial HTML page. Use when the user asks to convert a doc to HTML, produce a readable or printable version, or reduce the LLM-generated look of a written page.
-allowed-tools: Read, Write, Edit, Glob, Bash
+allowed-tools: Read, Write, Edit, Glob
 argument-hint: [path/to/doc.md]
 ---
 
@@ -27,10 +27,10 @@ Write plain declarative sentences, the imperative for what the reader must do, n
 
 | Source shape | Rendered as |
 |---|---|
-| `#` title | `.masthead`: `.org` mark and lab name, `.doctype` label, plain `h1` |
+| `#` title | Plain `h1` first in `.masthead`, followed by the `.org` mark, lab name and `.doctype` label |
 | Provenance, scope, inputs, method | `dl.meta`, a definition-list table of labelled facts |
 | What the reader must know before reading | `.admonition` titled `Read this first`, directly under the meta table |
-| Section list | `nav.toc` with numbered entries. Floats left of the text column above 1280px, sits inline below it |
+| Section list | `nav.toc` with numbered entries. Fixed left of the text column at widths of 1280px or more, inline below 1280px |
 | `##` section | `h2` with `<span class="n">` section number |
 | `###` subsection carrying an identifier | `h3` with `<span class="n">` number and a trailing `.code-tag` for the identifier and row count |
 | A quoted source set against a quoted response | `figure.exhibit`, numbered `Exhibit N` in the `figcaption` beside the row identifier, one `.voice` block per speaker |

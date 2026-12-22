@@ -21,7 +21,7 @@ Rendering procedure: `render-doc` skill.
 | Body size | 19px; 16 to 19px at viewport widths up to 640px; 16px minimum |
 | Line spacing | 1.5 to 1.6 unitless at that size |
 | Measure | 45 to 90 characters. 66 to 72 is the target |
-| Families | Two. One serif for prose, one sans for labels |
+| Families | Serif for prose, sans for labels and monospace for code and identifiers |
 | Capitalised labels | 10 to 14 percent letterspacing, under one line |
 
 - Bold and italic each mark one word or phrase, and a phrase carries at most one of them.
@@ -46,7 +46,7 @@ Rendering procedure: `render-doc` skill.
 - Lay out content as prose, headings, lists and tables; leave out grids of uniform rounded cards, coloured left borders on cards and icon-heading-blurb triples.
 - Start the page with its title and then the source text; leave out oversized heroes, centred badges above the title and stat banners.
 - Mark meaning with text; leave out emoji, icon fonts and decorative SVG.
-- Set all text in the two families of Typography; leave out a third accent typeface and serif italic used as decoration.
+- Use the families in Typography only for their listed roles. Omit decorative serif italics.
 - Keep the page static: leave out animation, scroll effects and hover transforms.
 - Render the sections the source holds and only those, so a `Conclusion`, `Summary`, `Key Takeaways` or `Getting Started` section appears only when the source has it.
 

@@ -24,7 +24,7 @@ Every task ends with this checklist (do not repeat inline — reference this sec
 - [ ] Lint and format (project linter)
 - [ ] Type check (project type checker)
 - [ ] Unit tests for new/changed public API
-- [ ] All tests pass
+- [ ] Pass the assigned test tiers under skill `chain-session` Work Loop step 7.
 
 ## Scope Rules
 
@@ -45,6 +45,7 @@ Feature:
 
 ```text
 [ ] Implement <feature>
+  Depends on: <task ids>
   Acceptance: <criteria>
   - [ ] <subtask>
   - [ ] Quality gate
@@ -54,6 +55,7 @@ Bug fix:
 
 ```text
 [ ] Fix <description>
+  Depends on: <task ids>
   Acceptance: <repro no longer fails>
   - [ ] Reproduction test, failing
   - [ ] Root cause
@@ -65,6 +67,7 @@ Refactor:
 
 ```text
 [ ] Refactor <component>
+  Depends on: <task ids>
   Acceptance: <no behavior change, tests pass>
   - [ ] Analyze
   - [ ] Implement

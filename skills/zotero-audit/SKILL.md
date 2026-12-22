@@ -2,12 +2,11 @@
 name: zotero-audit
 description: Audit local Zotero metadata for wrong titles, missing DOIs, duplicates, and malformed fields, verified against Crossref. Use when the user asks to check, clean, or verify Zotero items.
 allowed-tools:
-  - Bash
   - Read
 argument-hint: "[--library NAME_OR_ID] [--limit N] [--no-crossref]"
 ---
 
-Audit Zotero metadata read-only. Report findings. The audit steps never write to Zotero; a write happens only under Applying Fixes after the user confirms.
+Audit Zotero metadata and report findings read-only. A confirmed correction requires a separate task under Applying Fixes.
 
 ## Step 1 — Run the Audit
 
@@ -27,7 +26,7 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/zotero_audit.py --crossref [--library NAME_O
 | `counts` | Findings per check |
 | `duplicates` | Item groups sharing a DOI, normalized title, or URL in one library |
 | `items[].findings` | Per-item checks with `detail` or `crossref` record |
-| `crossref_failures` | Lookups that failed after retries; those items were not verified |
+| `crossref_failures` | Combined failed lookups after retries across Crossref and Semantic Scholar, with no service breakdown or item IDs |
 
 ## Step 3 — Classify Findings
 
@@ -36,9 +35,9 @@ python3 ${CLAUDE_SKILL_DIR}/scripts/zotero_audit.py --crossref [--library NAME_O
 | `possible_wrong_title` | High | Compare with `crossref` record; propose DOI, title, venue, date, authors |
 | `title_differs_from_doi_record` | High | Confirm it is not a subtitle split; propose Crossref title |
 | `first_author_differs` | High | DOI likely belongs to another paper; verify before any change |
-| `unverified_marker` | High | Item was built from a guessed source; re-verify by DOI |
+| `unverified_marker` | High | Report the marker in Extra and re-verify by DOI before drawing conclusions about the source |
 | `doi_found` | Medium | Published DOI confirmed by `evidence` paths and `match`; propose the DOI record's metadata |
-| `doi_not_found` | Medium | DOI is mistyped or unregistered; verify at doi.org |
+| `doi_not_found` | Medium | Registration is unverified because a lookup error can produce this result. Verify at doi.org. |
 | `year_differs`, `date_out_of_range`, `date_unparseable` | Medium | Report as 未验证; change only with user evidence |
 | `title_list_prefix`, `title_whitespace`, `short_title_language_mismatch` | Low | Propose the cleaned value |
 | `citation_key_malformed` | Low | Regenerate in Better BibTeX after titles are fixed |
@@ -67,7 +66,8 @@ Present a table per severity: key, library, current value, proposed value, evide
 
 | Output | Action |
 |--------|--------|
-| `{"error": "database not found"}` | Ask the user for the Zotero data directory; pass `--db` |
-| `{"error": "unknown library"}` | Show the returned `libraries` map and ask which to audit |
-| `semantic_scholar_disabled: true` | Semantic Scholar hit 5 consecutive failures and was skipped for the rest of the run; Crossref checks are complete. Re-run later per `--library` or set `SEMANTIC_SCHOLAR_API_KEY` |
-| `crossref_failures > 0` | Re-run for those items with `--library`; report remaining ones as unverified |
+| `error` starts with `database not found:` | Ask for the Zotero database file path and pass it to `--db` |
+| `error` starts with `snapshot failed:` | Report the snapshot error. No items were audited. |
+| `error` starts with `unknown library` | Show the returned `libraries` map and ask which to audit |
+| `semantic_scholar_disabled: true` | Semantic Scholar stopped after five consecutive failed lookups. Check Crossref coverage separately. Retry later by library or set `SEMANTIC_SCHOLAR_API_KEY`. |
+| `crossref_failures > 0` | Retry the affected library with `--library` and report unresolved items as unverified |

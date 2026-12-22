@@ -2,7 +2,9 @@
 name: update-codes
 description: Audit code against quality standards, plan fixes, and apply them after approval. Use when the user asks to update, fix, or improve code quality.
 allowed-tools:
-  - Bash
+  - Bash(git diff --name-only)
+  - Bash(git diff --cached --name-only)
+  - Bash(git diff)
   - Read
   - Write
   - Edit

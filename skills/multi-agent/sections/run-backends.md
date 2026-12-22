@@ -3,8 +3,8 @@
 A routed value names its backend and model. `execution.backends` lists the backends a project uses and the share of the project's budget each one takes. Each backend draws on its own quota; before a batch of launches, read the quota of each backend it uses.
 
 - `execution.route.<kind>` lists the alternatives a run of that kind may take, in order of preference. Each alternative names a backend (with the Claude agent type for a Claude subagent), the models it allows and the efforts it allows.
-- A run takes the first alternative whose backend is below its budget share, and is above `execution.quota_floor` when that value is configured. It takes a later alternative only when every earlier alternative's backend is near its share (within 2 percentage points of it) or under that floor. Exception: a Codex run the provider refuses continues on a Claude agent of its kind, with the refusal as the route override and no question to the user.
-- A launch that matches no alternative of its kind is refused unless it states its reason as the project's route override; the main agent reports that reason to the user.
+- Filter alternatives by role, project restrictions, availability and quota above `execution.quota_floor` when configured. Among eligible alternatives choose the first whose usage falls more than two percentage points below its budget share, otherwise the first eligible alternative. Hold the run when no alternative is eligible.
+- Reject a launch outside the eligible alternatives. Record and report a route override reason without changing eligibility.
 
 | Backend | Launch | Writes | Quota check | Completion |
 |---|---|---|---|---|

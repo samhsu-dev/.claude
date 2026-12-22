@@ -53,8 +53,8 @@ A unit of work is a request, job, task or consumed message.
 
 ## High-Frequency Paths
 
-- Outside the TRACE exception below, log state transitions, not iterations; a record emitted once per call of a function that a loop calls is a per-iteration record.
-- Logging inside a loop uses TRACE, with the frequency bound below and never DEBUG. A loop writes one INFO record at its start (operation name and element count) and one aggregated record at its end.
+- Log state transitions at the outer operation. Count nested calls and loops as iterations of that operation.
+- Emit one INFO record with the operation name and element count at the start of the outer loop and one aggregate at its end. Use TRACE for iteration diagnostics within the frequency bound below. Preserve required unit summaries, skipped-unit warnings and failure outcomes at their prescribed levels.
 - Rate-limit or sample repeatable diagnostics above one record per second. Required unit summaries and failure outcomes remain complete.
 
 ## Record Content

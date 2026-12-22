@@ -9,9 +9,9 @@ paths:
 
 ## Scope
 
-- One `index.md` per documentation directory that contains 3+ files or any split documents; the change that adds, renames or removes a documentation file updates `index.md` of its directory.
+- Maintain `index.md` for each documentation directory with at least three files or a split document. In `docs/llms/`, use `docs/llms.txt` as the sole index. Update the applicable index with each file addition, rename or removal.
 - Contains only the file list with one-line descriptions.
-- An agent reads a documentation directory's `index.md` before it reads another file of that directory. All other files loaded on demand.
+- Start usage lookups at `llms.txt` under `rules/docs/llms.md`. For other lookups read the directory’s `index.md` first when present, then load files on demand.
 
 ## Structure
 

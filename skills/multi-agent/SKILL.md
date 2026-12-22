@@ -10,7 +10,7 @@ Coordinate delegated work as the main agent. Hard limits: `rules/workflow/multi-
 | Role | Scope |
 |---|---|
 | Main agent | Manages: sets outcomes and priorities, dispatches, decides, accepts results, integrates and talks with the user. Delegates execution and record upkeep. |
-| Resident agent | Holds one standing responsibility in a reused context (simple work, bookkeeping, one module's chain or review) and takes its queued tasks in order. |
+| Resident agent | Holds one standing responsibility in a reused context (simple work, bookkeeping, one module's chain or rechecks of one diff) and takes its queued tasks in order. |
 | Chain session | Carries related routine or full-process tasks in a reused context and assigned worktree. |
 | Reviewer | Checks a finished diff against the decided documents and program output. Read-only. |
 | Refutation | Tries to refute a user-decidable draft in a fresh context. Read-only. |
@@ -31,7 +31,7 @@ Coordinate delegated work as the main agent. Hard limits: `rules/workflow/multi-
 
 ## Context Economy
 
-- Keep one resident agent per standing responsibility while its context stays useful. Resolve a task's module and role from its board write set and the resident registry `execution.resident` names, and resume that resident; start a new agent when no resident covers them, when the resident cannot be resumed, or when the handoff costs less than the stale context, and record the replacement in that registry.
+- Keep one resident agent per standing responsibility outside independent review and refutation while its context stays useful. For resident work, resolve a task's module and role from its board write set and the resident registry `execution.resident` names, and resume that resident; start a new agent when no resident covers them, when the resident cannot be resumed, or when the handoff costs less than the stale context, and record the replacement in that registry.
 - A brief states the purpose, the outcome as an independently deliverable result, acceptance checks, the tool and write boundaries, the effort level, dependencies, input revision and the change since that agent's last task. It references readable content by path and section and inlines only the decided sentences and changes needed to interpret the task.
 - A result returns outcome, commit, checks and open items. Detail stays in the run directory; another agent receives its path.
 - A resident that restarts or is replaced under the conditions above leaves a handoff file in its run directory.
@@ -41,7 +41,7 @@ Coordinate delegated work as the main agent. Hard limits: `rules/workflow/multi-
 
 ## Read before
 
-Read a section in full before its event, not from memory; the files are under `sections/` of this skill.
+Read a section in full before its event, not from memory; the files are under `${CLAUDE_SKILL_DIR}/sections/`.
 
 | Heading | File | Read before |
 |---|---|---|

@@ -27,9 +27,9 @@ def agent_configuration(path):
     tree = work_tree(path)
     return bool({".claude", ".codex"}.intersection(path.parts)) or (tree is not None and tree.name in {".claude", ".codex"})
 def line_limit(path):
-    """Line limit for the file, or None when it has none: SKILL.md 500, any other Markdown file in a work tree 200."""
+    """Line limit for the file, or None when it has none: SKILL.md 499, any other Markdown file in a work tree 200."""
     if path.name == "SKILL.md":
-        return 500
+        return 499
     if path.suffix == ".md" and (work_tree(path) is not None or any(f"/.{host}/rules/" in str(path) for host in ("claude", "codex"))):
         return 200
     return None

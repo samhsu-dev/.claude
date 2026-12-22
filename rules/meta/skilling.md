@@ -59,7 +59,7 @@ Deterministic work in scripts. Reasoning in SKILL.md.
 - Imperative mood. "Run the script." Not "You should run the script."
 - One task per skill. Multiple tasks = multiple skills.
 - A skill states its procedure. A standard it applies is a link to the owning rule file and section, never a restatement (`rules/meta/rulewriting.md` Structure).
-- Numbered steps. Each step = one action.
+- Number dependent steps in execution order, one action per step. State the outcome, constraints and checks for independent judgments.
 - Tables for mappings. Lists for rules.
 - Error handling section when external calls can fail.
 
@@ -75,7 +75,7 @@ Deterministic work in scripts. Reasoning in SKILL.md.
 
 ### allowed-tools Rules
 
-- Pre-approve only tools the procedure uses, each with the narrowest specifier that covers its calls (`Bash(git status *)` over bare `Bash`; `WebFetch` only when HTTP fetch is the skill's purpose). Pre-approval skips confirmation; settings permissions remain the boundary.
+- Pre-approve only tools the procedure uses. Limit shell pre-approval to fixed commands with exact arguments and leave variable commands for confirmation under settings permissions. Pre-approve `WebFetch` only for a skill whose purpose is HTTP retrieval.
 
 ### Shell Preprocessing Rules
 

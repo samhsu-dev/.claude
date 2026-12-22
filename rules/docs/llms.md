@@ -92,9 +92,7 @@ Each `llms/<module>.md` file:
 
 ## Language Rules
 
-- No modifiers: no "properly", "easily", "simply", "just".
-- No softeners: no "you might want to", "consider using", "it's recommended".
-- No hedging: no "usually", "typically", "in most cases".
+- State the action directly and name the conditions under which each instruction or fact holds.
 - Imperative for instructions: "Call X." Not "You should call X."
 - Declarative for facts: "X returns Y." Not "X will return Y."
 - Backticks for all code identifiers: functions, classes, parameters, file paths.

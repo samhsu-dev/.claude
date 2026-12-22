@@ -120,7 +120,7 @@ Language-specific naming, formatting, idioms, and complexity thresholds: see pro
 
 ## Post-Edit Verification
 
-- The self-check of skill `chain-session` applies Code Structure, Code Smells, Bug Prevention, No Patch-Style Code and Agent Maintainability to the diff.
+- During the self-check of skill `chain-session`, apply Code Structure, Code Smells, Bug Prevention, No Patch-Style Code and Agent Maintainability to your diff.
 
 ## API Design
 

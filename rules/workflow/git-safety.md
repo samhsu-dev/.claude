@@ -4,7 +4,7 @@ Preflight and safe alternatives: skill `commit`; branch cleanup and submodule po
 
 ## Prohibited Operations
 
-- `hooks/git_guard.py` blocks the git operations that discard, hide or rewrite work, stage files not named one by one, or skip the Git hooks, and names the safe alternative.
+- Preserve work, stage files individually by name and run the Git hooks. `hooks/git_guard.py` blocks recognized commands that discard, hide or rewrite work or skip hooks and names safe alternatives. Its bulk staging pattern checks `git add -A`, `git add --all` and `git add .`. A passing check does not establish individual staging.
 
 ## Publication
 

@@ -31,7 +31,7 @@ A concept takes the name the highest-ranked source gives that same concept:
 
 - Ranks 2 and 3 apply when the project analyzes or implements a language or system. Their values are `glossary.name_sources`.
 - A source counts only where its word names the same concept. The same word for another concept is a clash, never a name source.
-- A candidate name that already names another glossary concept is recorded with both entries as a user question in the finding run's progress file; the main agent asks the user.
+- Record a candidate name that already names another concept with both glossary entries in the progress file. The main agent asks the user about the collision even when the project limits the forms of design questions.
 - A borrowed word with no literature source in its glossary entry is a coined term.
 - A rename question cites the rank and the source of every candidate name.
 - A literature name source is a paper of `glossary.literature_min_year` or later; a paper later than `glossary.naming_cutoff_work` is similar at most, never a name source.
@@ -48,14 +48,14 @@ An existing source name is selected in three steps, in order:
 - Terms of one locus that play the same role take one role noun; terms of one locus with different roles take different role nouns.
 - A state or attribute recorded on the element stays out of the element's name.
 - An umbrella term names only a class with a behavior of its own.
-- Core terms keep their names ahead of Name Sources; their project declarations follow Files. A literature name for the same mechanism is cited in the entry as its method or as a similar concept, never used as the name. A literature name for what a value stands for serves as the role noun.
+- Core terms keep their names ahead of Name Sources. See Repositories for `glossary.core_terms`. A literature name for the same mechanism is cited in the entry as its method or as a similar concept, never used as the name. A literature name for what a value stands for serves as the role noun.
 - A class named in the project's own publication stays a class in the glossary. It never becomes the name of one implementation element.
 
 ## Files
 
 - `glossary.md` is the routing file. Every other glossary file is `glossary-<concern>.md` in the same directory, one concern per file.
 - The routing file holds only what a reader of the glossary needs, in order: what the glossary is, the conventions for reading an entry (Source path prefix, bibliography path and `bibliography.collection` when set), the routing table, the imported-terms table (Repositories), and a link to `glossary-retired.md`. It holds no entry and no instruction for writing one.
-- Routing table columns: File, Concern. Routing table order is reading order. A term is found by its heading or its enumeration row: `grep -n "^### <term>\|^| <term> |" <dir>/glossary*.md`.
+- Routing table columns: File, Concern. Routing table order is reading order. Match the literal term against the full H3 name or the Member cell of an enumeration. Account for identifier backticks and the optional abbreviation in parentheses.
 - `glossary-retired.md` holds only the retired-names table, columns: Retired, Successor. One row per rename or removal; provenance follows `rules/workflow/records.md`.
 - After a glossary file splits, add its new files to the routing table.
 
@@ -82,13 +82,13 @@ One entry per term: an H3 heading followed by fields in this order.
 
 - **Heading:** one term as used in prose, or one identifier in backticks. An abbreviation follows the long form in parentheses. The identifier that implements a prose term is named in Source, never in the heading. A heading never names two terms.
 - **Is a:** the parent entry, or the enumeration member in backticks, such that `<heading> is a <parent>` holds and both name the same kind of concept: two operations, two data, two rules. Omitted when neither an entry nor an enumeration member is the parent. A part never names its whole here; the Definition states the whole.
-- **Definition:** one plain sentence with the genus and distinguishing property. The genus is the Is a entry or a plain domain word. Use the owning document section under `rules/docs/documentation.md` Ownership, or the implementing symbol when no document decides it. Citations and other provenance stay in Local Records.
+- **Definition:** one plain sentence with the genus and distinguishing property. The genus is the Is a entry or a plain domain word. Use the owning document section under `rules/docs/documentation.md` Ownership, or the implementing symbol when no document decides it. Keep citations out of Definition. Use Reference, Literature and Tools for citations and Local Records for other provenance.
 - **Example:** a minimal input and the term's instance in it. For a program value, the output the reference implementation prints, verified by running it. For a structural element, the element the analysis yields; for a term with no code, the element the doc section specifies. Required when an input yields an instance of the term; omitted otherwise.
-- **Source:** every file and symbol that implements the term, separated by `;`. A term with no code: the doc and its section. A term whose code differs from the decided design, or whose code the design removed: the doc section, then the code symbol; the Open Gaps section of that design doc states the difference. Every Source resolves to the named location; `hooks/doc_check.py` reports a Source file path that does not resolve.
+- **Source:** every file and symbol that implements the term, separated by `;`. A term with no code: the doc and its section. A term whose code differs from the decided design, or whose code the design removed: the doc section, then the code symbol; the Open Gaps section of that design doc states the difference. Every Source resolves to the named location. `hooks/doc_check.py` checks inline-code tokens without whitespace ending in a slash or a recognized extension and accepts a matching tracked path suffix.
 - **Reference:** the rank 2 or rank 3 counterpart, then the relation. Present when those sources are configured.
 - **Literature:** one line per source: its bibliography key with the section that defines the word as locator, then the relation. `borrowed` marks the defining source of a borrowed word and is required for one. `method` marks the mechanism behind a core term. `clash` marks the same word for another concept. At most three lines, the defining source first. Further sources go in the module's concept doc.
 - **Tools:** one line per tool: its bibliography key, then the symbol or the documentation page title, then the relation. At most two lines.
-- Shared citation syntax: `rules/docs/bibliography.md`. Glossary locators name a symbol, manual section, or page title; a file name is added only when the symbol alone is ambiguous. No URL, path, or line number outside Source and Example, and no citation field without a key; `hooks/doc_check.py` reports these violations.
+- Shared citation syntax: `rules/docs/bibliography.md`. Glossary locators name a symbol, manual section, or page title; a file name is added only when the symbol alone is ambiguous. A URL, path or line number appears only in Source and Example, and every citation field carries a key. In glossary entry files outside local records, `hooks/doc_check.py` reports matching external locations and flags recognized citation fields and cells lacking `[@` unless their trimmed text starts with `none`.
 - Definition and Source are required. Literature and Tools are written after searching `glossary.tools` and the bibliography; a field with no source found is omitted.
 
 ## Order
