@@ -24,7 +24,7 @@ Per algorithm:
 | **Steps** | Numbered pseudocode. Language-independent. |
 | **Invariants** | Loop invariants, maintained properties. One per line. |
 | **Termination** | Why the algorithm halts. Variant function or bound. |
-| **Complexity** | Time and space. Big-O with variables defined. |
+| **Complexity** | Time and space, Big-O with variables defined, for the algorithm and for each operation inside its loops; each such operation names the algorithm it uses, which is the known standard algorithm for that operation or states the reason against it. |
 
 ## Content Rules
 
