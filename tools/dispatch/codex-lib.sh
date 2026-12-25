@@ -105,9 +105,21 @@ codex_finish() {
   printf 'handle\t%s\nrevision\t%s\nworktree\t%s\nverdict\t%s\nrc\t%s\nrules_gate\t%s\nfinished\t%s\n' \
     "$(codex_sid "$R/codex.log")" "$rev" "$( [ "$W" != - ] && echo "$W" || echo "${CANDIDATE_WT:--}")" "$verdict" "$rc" "$g" \
     "$(date +%FT%T%z)" > "$R/receipt.tsv.tmp" && mv "$R/receipt.tsv.tmp" "$R/receipt.tsv"
+  mark_revoked_login "$R"
   ev return "$R" "rc=$rc" "rules-gate=$g" "rev=$rev" "$(printf '%s' "$verdict" | head -c 40 | iconv -c -f UTF-8 -t UTF-8)"
   tail -c 2500 "$R/final.txt"
   [ "$g" = - ] || [ "$g" -eq 0 ] || { echo "RULES GATE FAILED: the run did not read every required rule file; see $R/rules-missing.txt" >&2; return 1; }
+}
+
+# mark_revoked_login <rundir>: a run that ended because the provider revoked the sign-in of its host leaves
+# ~/.codex/login-revoked there. pick_run_host skips the host while that file is newer than ~/.codex/auth.json; a new
+# sign-in rewrites auth.json, so the host is used again without another step. `codex login status` reports a revoked
+# sign-in as valid.
+mark_revoked_login() {
+  [ -n "${RUN_HOST:-}" ] && [ "$RUN_HOST" != local ] || return 0
+  grep -q '^{"type":"turn.failed".*refresh token was revoked' "$1/codex.log" 2>/dev/null || return 0
+  ssh -o BatchMode=yes -o ConnectTimeout="$DISPATCH_SSH_TIMEOUT" "$RUN_HOST" 'touch ~/.codex/login-revoked' </dev/null
+  echo "CODEX SIGN-IN REVOKED on $RUN_HOST: sign in again there; launches skip the host until then" >&2
 }
 
 # host_guard: check this machine only for the work it does in the launch, and print the load so the launch log records
@@ -153,8 +165,8 @@ pick_run_host() {
     # codex-remote-run.sh starts one `codex exec -C <rundir> ` process per session; a launcher shell or wrapper that
     # carries the same text in its command line would count twice, so the count is of distinct run directories.
     # [c]: the pattern does not match the remote shell that runs pgrep. A host that runs a gate
-    # (DISPATCH_GATE_PATTERN) answers "gate" and is skipped.
-    n=$(ssh "${SSHO[@]}" "$h" 'pgrep -f "'"$DISPATCH_GATE_PATTERN"'" >/dev/null && echo gate || { pgrep -fa "[c]odex exec -C " | sed -n "s/.*[c]odex exec -C \([^ ]*\) .*/\1/p" | sort -u | grep -c .; true; }' </dev/null 2>/dev/null)
+    # (DISPATCH_GATE_PATTERN) answers "gate" and is skipped, and so is one whose sign-in is revoked (mark_revoked_login).
+    n=$(ssh "${SSHO[@]}" "$h" '[ ~/.codex/login-revoked -nt ~/.codex/auth.json ] && echo revoked && exit; pgrep -f "'"$DISPATCH_GATE_PATTERN"'" >/dev/null && echo gate || { pgrep -fa "[c]odex exec -C " | sed -n "s/.*[c]odex exec -C \([^ ]*\) .*/\1/p" | sort -u | grep -c .; true; }' </dev/null 2>/dev/null)
     case "$n" in ''|*[!0-9]*) continue;; esac
     # execution.hosts: at most HOST_SESSIONS sessions per host; most sessions first, then lowest load.
     [ "$n" -lt "$max" ] && [ "$n" -gt "$bestn" ] && { best=$h; bestn=$n; }
