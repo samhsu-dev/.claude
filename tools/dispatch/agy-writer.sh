@@ -2,7 +2,7 @@
 # Launch an Antigravity write run (implementation, tests, fix round) in a task worktree.
 # Usage: KIND=<kind> AGY_MODEL=<model> agy-writer.sh <worktree> <rundir> [seconds]
 #   rundir holds PROMPT.md; kind and model from the agy alternatives of execution.route.<kind>; seconds is the time limit
-#   (default DISPATCH_AGY_WRITE_SECONDS).
+#   (default DISPATCH_AGY_WRITE_SECONDS). AGY_CONTINUE=<earlier rundir> continues the conversation of that run's agy.json.
 # The run edits and commits only in <worktree> on its own branch and writes only <rundir>; the launcher checks
 # afterwards that the branch moved only forward and that the protected branches and the remote refs did not change.
 set -u
@@ -13,6 +13,12 @@ W=$(cd "$1" && pwd -P) || exit 1; R=$(cd "$2" && pwd -P) || exit 1; T=${3:-$DISP
 kinds=$(printf '%s, ' "${DISPATCH_WRITE_KINDS[@]}")
 dispatch_matches "$KIND" "${DISPATCH_WRITE_KINDS[@]}" || { echo "LAUNCH REFUSED: KIND=$KIND is no write kind (${kinds%, })" >&2; exit 1; }
 agy_route
+conversation=()
+if [ -n "${AGY_CONTINUE:-}" ]; then
+  [ "$(cd "$AGY_CONTINUE" 2>/dev/null && pwd -P)" != "$R" ] || { echo "LAUNCH REFUSED: a continued run needs its own run directory" >&2; exit 1; }
+  cid=$(agy_cid "$AGY_CONTINUE/agy.json"); [ -n "$cid" ] || { echo "LAUNCH REFUSED: no conversation id in $AGY_CONTINUE/agy.json" >&2; exit 1; }
+  conversation=(--conversation "$cid")
+fi
 "$DISPATCH_DIR/agy-quota.sh" --guard || exit 1
 branch=$(git -C "$W" symbolic-ref --short HEAD) || { echo "LAUNCH REFUSED: $W has no branch checked out" >&2; exit 1; }
 start=$(git -C "$W" rev-parse HEAD)
@@ -22,7 +28,7 @@ either=$listed; case $listed in *", "*) either="${listed%, *} or ${listed##*, }"
 guarded() { git -C "$PROJECT" for-each-ref --format='%(refname) %(objectname)' "${refs[@]}" refs/remotes; }
 refs_before=$(guarded)
 rm -f "$R/receipt.tsv"
-ev launch "$R" agy-writer "kind=$KIND" "model=$AGY_MODEL" "branch=$branch"
+ev launch "$R" agy-writer "kind=$KIND" "model=$AGY_MODEL" "branch=$branch" "from=${AGY_CONTINUE:-}"
 brief() {
   local build=${DISPATCH_AGY_BUILD_RULE//@WORKTREE@/$W}
   cat <<BRIEF
@@ -38,7 +44,7 @@ the outcome, the checks you ran with their results, and open items.
 BRIEF
   cat "$R/PROMPT.md"
 }
-cd "$W" && agy -p "$(brief)" --model "$AGY_MODEL" --add-dir "$W" --add-dir "$R" --add-dir "$RUNS" --add-dir "$PROJECT" \
+cd "$W" && agy ${conversation[@]+"${conversation[@]}"} -p "$(brief)" --model "$AGY_MODEL" --add-dir "$W" --add-dir "$R" --add-dir "$RUNS" --add-dir "$PROJECT" \
   --sandbox --dangerously-skip-permissions --output-format json --print-timeout "${T}s" < /dev/null > "$R/agy.json" 2> "$R/agy.err"; rc=$?
 end=$(git -C "$W" rev-parse HEAD)
 git -C "$W" merge-base --is-ancestor "$start" "$end" || echo "WARNING: $branch did not move forward from $start (now $end)"
